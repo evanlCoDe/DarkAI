@@ -14,4 +14,47 @@ window.addEventListener("scroll", updatePageChrome, { passive: true });
 window.addEventListener("resize", updatePageChrome);
 updatePageChrome();
 
+const downloadModal = document.querySelector(".download-modal");
+let downloadTrigger;
+
+function closeDownloadModal() {
+  if (!downloadModal.open || downloadModal.hasAttribute("data-closing")) return;
+  downloadModal.setAttribute("data-closing", "");
+}
+
+document.querySelectorAll("[data-download]").forEach(button => {
+  button.addEventListener("click", () => {
+    downloadTrigger = button;
+    downloadModal.showModal();
+  });
+});
+
+document.querySelectorAll("[data-modal-close]").forEach(button => {
+  button.addEventListener("click", closeDownloadModal);
+});
+
+downloadModal.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeDownloadModal();
+});
+
+downloadModal.addEventListener("click", event => {
+  if (event.target !== downloadModal) return;
+  const bounds = downloadModal.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) {
+    closeDownloadModal();
+  }
+});
+
+downloadModal.addEventListener("animationend", event => {
+  if (event.target === downloadModal && event.animationName === "download-modal-out") {
+    downloadModal.close();
+  }
+});
+
+downloadModal.addEventListener("close", () => {
+  downloadModal.removeAttribute("data-closing");
+  downloadTrigger?.focus();
+});
 
