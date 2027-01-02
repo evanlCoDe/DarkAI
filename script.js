@@ -115,3 +115,85 @@ document.querySelectorAll("[data-start]").forEach(button => {
   });
 });
 previewRefill();
+
+const memoryPlan = document.querySelector("#memory-plan");
+const memoryUsage = document.querySelector("#memory-usage");
+const memoryCleanup = document.querySelector("#memory-cleanup");
+const memoryOptimize = document.querySelector("#memory-optimize");
+
+const memoryCapacityMB = {
+  Standard: 100,
+  Plus: 500,
+  Pro: 1000,
+  Max: 2000
+};
+
+function formatMemoryAmount(mb) {
+  return mb >= 1000 ? `${Number((mb / 1000).toFixed(1))} GB` : `${Math.round(mb)} MB`;
+}
+
+function updateMemoryDemo() {
+  const plan = memoryPlan.value;
+  const capacity = memoryCapacityMB[plan];
+  const percent = Number(memoryUsage.value);
+  const used = capacity * percent / 100;
+  const available = Math.max(0, capacity - used);
+  const count = percent === 0 ? 0 : Math.max(1, Math.round(percent * 0.2));
+
+  document.querySelector("#memory-total").textContent = formatMemoryAmount(capacity);
+  document.querySelector("#memory-used").textContent = formatMemoryAmount(used);
+  document.querySelector("#memory-available").textContent = formatMemoryAmount(available);
+  document.querySelector("#memory-percent").textContent = `${percent}%`;
+  document.querySelector("#memory-count").textContent = String(count);
+
+  const fill = document.querySelector("#memory-progress-fill");
+  const progress = document.querySelector(".memory-progress");
+  fill.style.width = `${percent}%`;
+  progress.className = "memory-progress";
+  progress.setAttribute("aria-valuenow", String(percent));
+
+  let warning = "Memory usage is within the normal range.";
+  if (percent >= 100) {
+    warning = "Full capacity: optimize or manage saved memories.";
+    progress.classList.add("full");
+  } else if (percent >= 95) {
+    warning = "Critical: Memory Pool is almost full. Strongly recommend optimization.";
+    progress.classList.add("critical");
+  } else if (percent >= 85) {
+    warning = memoryCleanup.checked
+      ? "Automatic cleanup is enabled. Cleanup is triggered at 85%."
+      : "Automatic cleanup is disabled. Manual optimization is recommended.";
+    progress.classList.add("critical");
+  } else if (percent >= 80) {
+    warning = "Approaching capacity: the Memory Pool is 80% full.";
+    progress.classList.add("warning");
+  }
+  document.querySelector("#memory-warning").textContent = warning;
+}
+
+function optimizeMemoryDemo() {
+  const percent = Number(memoryUsage.value);
+  if (percent === 0) {
+    document.querySelector("#memory-recovered").textContent =
+      "No storage is in use. Example saved memories remain at zero.";
+    return;
+  }
+
+  let target = percent >= 85 ? 70 : Math.max(0, percent - 8);
+  if (percent >= 100) target = 72;
+  const recovered = Math.max(0, percent - target);
+  memoryUsage.value = String(target);
+  document.querySelector("#memory-recovered").textContent =
+    `${Math.round(recovered)}% of simulated usage recovered through duplicate and low-relevance cleanup.`;
+  updateMemoryDemo();
+}
+
+memoryPlan?.addEventListener("change", updateMemoryDemo);
+memoryUsage?.addEventListener("input", () => {
+  document.querySelector("#memory-recovered").textContent =
+    "Example optimization can recover storage by removing duplicate or low-relevance records.";
+  updateMemoryDemo();
+});
+memoryCleanup?.addEventListener("change", updateMemoryDemo);
+memoryOptimize?.addEventListener("click", optimizeMemoryDemo);
+if (memoryPlan && memoryUsage) updateMemoryDemo();

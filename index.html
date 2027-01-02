@@ -19,6 +19,7 @@
         <a href="#technology">Technology</a>
         <a href="#pricing">Pricing</a>
         <a href="#credits">Credits</a>
+        <a href="#memory">Memory Pool</a>
       </nav>
       <div class="header-actions">
         <button class="try-button" type="button" data-download>Download <span aria-hidden="true">↗</span></button>
@@ -122,6 +123,135 @@
           <section class="author-row"><h2>Author</h2><div class="author-avatar">E</div><span>Evan Lin</span></section>
         </div>
       </article>
+      <article class="page memory-page" id="memory" hidden>
+        <header>
+          <h1>An intelligence that remembers.</h1>
+          <p>Personalized intelligence that evolves with you.</p>
+        </header>
+
+        <section class="memory-intro">
+          <p>Dark AI’s Memory Pool is designed to retain useful information across interactions, creating a more personalized computer-control experience over time.</p>
+          <p>Temporary conversation context lasts for an active task. Persistent memory can keep relevant information available after Dark AI is closed and reopened, so you do not need to repeat the same preferences every time.</p>
+        </section>
+
+        <section class="memory-section">
+          <h2>How Dark AI learns about you</h2>
+          <p>The app distinguishes information you explicitly provide from information learned through supported interactions. It does not continuously monitor you or secretly collect private information. Saving memory requires a supported memory action and remains separate from the active task context.</p>
+          <p>Explicitly provided information includes details entered in local account and profile settings, such as a name, email address, birthday, preferred browser, browser profile, and preferred applications. Memory records can also be organized into these supported categories:</p>
+          <ul class="memory-list">
+            <li><strong>Personal information</strong> — name or preferred name.</li>
+            <li><strong>Preferences</strong> — preferred apps, browser, or ways of completing tasks.</li>
+            <li><strong>Relationships</strong> — relevant people or collaboration information.</li>
+            <li><strong>Projects</strong> — ongoing work or projects.</li>
+            <li><strong>Routines</strong> — recurring work, school, or daily tasks.</li>
+            <li><strong>Historical context</strong> — older context that may remain useful.</li>
+          </ul>
+          <p>These categories are implemented structures, not a guarantee that every example is collected automatically. Broad automatic learning from conversations is not advertised as currently verified. Protected app components handle which memories are saved and retrieved; Dark AI does not retrain or modify the Qwen3-VL model when a memory is stored.</p>
+        </section>
+
+        <section class="memory-section">
+          <h2>How memory works</h2>
+          <div class="memory-lifecycle" aria-label="Memory lifecycle">
+            <div class="memory-step"><span>1</span><strong>Interact</strong><small>User interacts with Dark AI.</small></div>
+            <div class="memory-step"><span>2</span><strong>Identify</strong><small>Relevant information is identified.</small></div>
+            <div class="memory-step"><span>3</span><strong>Save</strong><small>Supported details enter the Memory Pool.</small></div>
+            <div class="memory-step"><span>4</span><strong>Retrieve</strong><small>Relevant memories are found for future tasks.</small></div>
+            <div class="memory-step"><span>5</span><strong>Personalize</strong><small>Dark AI uses them for a response or action.</small></div>
+            <div class="memory-step"><span>6</span><strong>Maintain</strong><small>Duplicates and outdated context can be updated or removed.</small></div>
+          </div>
+          <p>For example, explicitly saving a preferred browser can help future instructions use that browser. An ongoing project record can provide context for related tasks. Retrieved records are supplied only as relevant context; the model is not retrained.</p>
+        </section>
+
+        <section class="memory-section">
+          <h2>Memory Pool capacity</h2>
+          <div class="memory-table-wrap">
+            <table class="memory-table">
+              <thead><tr><th>Plan</th><th>Memory Pool</th></tr></thead>
+              <tbody>
+                <tr><td>Standard</td><td>100 MB</td></tr>
+                <tr><td>Plus</td><td>500 MB</td></tr>
+                <tr><td>Pro</td><td>1 GB</td></tr>
+                <tr><td>Max</td><td>2 GB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>These capacities match the subscription plan configuration: 100,000,000 bytes for Standard, 500 million bytes for Plus, 1 billion bytes for Pro, and 2 billion bytes for Max. Paid plan activation remains unavailable in the current app.</p>
+          <p>A larger Memory Pool holds more persistent records and context. It is separate from system RAM, the size of the Qwen3-VL model, and the model’s temporary context window.</p>
+        </section>
+
+        <section class="memory-section">
+          <h2>Memory that stays relevant.</h2>
+          <p>The Memory Pool is designed to manage stored information rather than accumulate conflicting records indefinitely. It identifies exact or semantic duplicates, can supersede changed values, marks expired or outdated records, and prioritizes relevant memories during retrieval.</p>
+          <p>Older, low-relevance context can be removed when optimization is needed. If an occupation changes, the app can mark routine information as outdated while preserving relevant skills, education, and interests. If a preferred app or work detail changes, a confirmed new value can supersede the old value instead of storing two active conflicting records.</p>
+        </section>
+
+        <section class="memory-section">
+          <h2>More room for what matters.</h2>
+          <p>Automatic memory cleanup is implemented at these usage thresholds:</p>
+          <ul class="memory-list">
+            <li><strong>80% capacity</strong> — show that the Memory Pool is approaching its limit.</li>
+            <li><strong>85% capacity</strong> — run intelligent cleanup if automatic cleanup is enabled, targeting roughly 70% usage.</li>
+            <li><strong>95% capacity</strong> — display a critical warning and recommend memory optimization.</li>
+            <li><strong>100% capacity</strong> — display a full-capacity warning.</li>
+          </ul>
+          <p>Cleanup consolidates duplicates and removes superseded, expired, outdated, low-confidence, low-value, or stale records where safe. Protected memories are preserved during optimization, and users can mark individual memories as protected or confirmed.</p>
+          <p>Automatic cleanup runs when memory is written or opened and during capacity checks. It is not a separate background service and does not run while Dark AI is closed.</p>
+        </section>
+
+        <section class="memory-section">
+          <h2>What happens when memory is full?</h2>
+          <p>A full Memory Pool does not by itself stop ordinary computer-control tasks. It prevents new persistent memories or essential memory writes when they cannot fit safely. Existing relevant memories can still be retrieved.</p>
+          <p>If cleanup is enabled, Dark AI can attempt to recover storage automatically at 85% and above. Users can also open Memory Pool management and manually optimize memory, review records, delete individual memories, protect important entries, or delete all memories for the current profile.</p>
+          <p>A full capacity warning refers to persistent storage, not the AI model running out of system memory or context window space.</p>
+        </section>
+
+        <section class="memory-demo" aria-labelledby="memory-demo-heading">
+          <div class="memory-demo-header">
+            <div>
+              <p class="demo-label">Interactive demonstration</p>
+              <h2 id="memory-demo-heading">Explore Memory Pool management</h2>
+            </div>
+            <div class="demo-select">
+              <label for="memory-plan">Plan</label>
+              <select id="memory-plan">
+                <option value="Standard">Standard</option>
+                <option value="Plus">Plus</option>
+                <option value="Pro">Pro</option>
+                <option value="Max">Max</option>
+              </select>
+            </div>
+          </div>
+          <div class="memory-metrics">
+            <div><span>Total capacity</span><strong id="memory-total">100 MB</strong></div>
+            <div><span>Used memory</span><strong id="memory-used">60 MB</strong></div>
+            <div><span>Available memory</span><strong id="memory-available">40 MB</strong></div>
+            <div><span>Usage</span><strong id="memory-percent">60%</strong></div>
+            <div><span>Example memories</span><strong id="memory-count">12</strong></div>
+          </div>
+          <div class="memory-slider">
+            <label for="memory-usage">Simulated memory usage</label>
+            <input id="memory-usage" type="range" min="0" max="100" value="60">
+          </div>
+          <div class="memory-progress" role="progressbar" aria-label="Simulated Memory Pool usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+            <span id="memory-progress-fill"></span>
+          </div>
+          <p class="memory-warning" id="memory-warning" role="status">Memory usage is within the normal range.</p>
+          <div class="memory-demo-controls">
+            <label class="cleanup-toggle"><input type="checkbox" id="memory-cleanup" checked><span>Automatic cleanup</span></label>
+            <button class="try-button" type="button" id="memory-optimize">Optimize Memory</button>
+          </div>
+          <p class="demo-recovered" id="memory-recovered">Example optimization can recover storage by removing duplicate or low-relevance records.</p>
+          <p class="demo-disclaimer">This is an interactive demonstration only. It does not access or modify your actual Dark AI Memory Pool or personal information.</p>
+        </section>
+
+        <section class="memory-section">
+          <h2>Your memory. Your control.</h2>
+          <p>On supported Dark AI builds, persistent memories are stored in a local SQLite database isolated per local profile. Memory values use an AES-GCM key held by the app or Keychain path, and relevant memories can be retrieved locally and supplied to the on-device inference process.</p>
+          <p>Users can enable or disable persistent memory, review and edit saved records, change protection status, delete an individual memory, delete all memories for a profile, and export or import memory data.</p>
+          <p>Manual optimization removes duplicates, superseded and expired records, and lower-relevance context according to the implementation priorities. Automatic cleanup follows the same safety-oriented optimization logic when enabled. Important or explicitly protected records are preserved as the implementation allows; protected status does not promise immunity from every manual deletion or all possible storage conditions.</p>
+          <p>Account details and saved information are handled as local profile data. Encryption-at-rest and key handling are implemented, but a public website should not represent them as complete protection against anyone with full local control of the device or modified application data.</p>
+        </section>
+      </article>
       <article class="page" id="technology" hidden>
         <header><h1>Intelligence. Entirely on-device.</h1><p>Powered by Qwen3-VL 4B.</p></header>
         <h2>Model specifications</h2>
@@ -163,7 +293,7 @@
 
       <article class="page pricing" id="pricing" hidden>
         <header><h1>Choose how you use Dark AI.</h1>
-          <p>Standard is free. Paid plans are in preview and checkout is unavailable.</p>
+
         </header>
         <div class="billing" role="group" aria-label="Billing period">
           <button aria-pressed="true">Monthly</button>
@@ -192,7 +322,9 @@
               <li>500 MB memory pool</li>
               <li>Everything in Standard</li><li>10× Standard daily credits</li>
             </ul>
-            <button class="try-button" disabled>Coming soon</button>
+            <button class="try-button" disabled aria-describedby="plus-purchase-note">Purchase Plus</button>
+            <small class="purchase-note" id="plus-purchase-note">Receive a subscription redemption code after purchase.</small>
+
           </section>
           <section>
             <h2>Pro</h2>
@@ -204,7 +336,9 @@
               <li>1 GB memory pool</li>
               <li>Everything in Plus</li><li>20× Standard daily credits</li>
             </ul>
-            <button class="try-button" disabled>Coming soon</button>
+            <button class="try-button" disabled aria-describedby="pro-purchase-note">Purchase Pro</button>
+            <small class="purchase-note" id="pro-purchase-note">Receive a subscription redemption code after purchase.</small>
+
           </section>
           <section>
             <h2>Max</h2>
@@ -216,9 +350,19 @@
               <li>2 GB memory pool</li>
               <li>Everything in Pro</li><li>50× Standard daily credits</li>
             </ul>
-            <button class="try-button" disabled>Coming soon</button>
+            <button class="try-button" disabled aria-describedby="max-purchase-note">Purchase Max</button>
+            <small class="purchase-note" id="max-purchase-note">Receive a subscription redemption code after purchase.</small>
+
           </section>
         </div>
+        <section class="activation-guide" aria-labelledby="activation-heading">
+          <h2 id="activation-heading">How subscription activation works</h2>
+          <ol>
+            <li><strong>Choose your plan</strong> — Select your preferred subscription and billing period.</li>
+            <li><strong>Receive your redemption code</strong> — After completing your purchase, receive a unique subscription redemption code.</li>
+            <li><strong>Activate your subscription</strong> — Open Dark AI, navigate to Redeem Codes, and enter your code to activate your subscription benefits.</li>
+          </ol>
+        </section>
         <p>Prices in USD. Annual billing saves 20% on twelve monthly payments. Daily credits top up your regular balance up to the plan cap. <a href="#credits">Explore credits →</a></p>
       </article>
 
