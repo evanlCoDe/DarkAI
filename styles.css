@@ -99,7 +99,7 @@ article { margin-top: 40px; }
 .dek { color: #b8b8b8; font-size: 16px; margin: 25px 0 0; line-height: 1.4; }
 
 .narration-inline {
-  width: min(485px, calc(100% - 48px));
+  width: min(676px, calc(50vw - 40px));
   margin: 4px auto 36px;
   color: #f7f7f7;
 }
@@ -260,7 +260,7 @@ article { margin-top: 40px; }
 .table-of-contents.visible { opacity: 1; pointer-events: auto; }
 .table-of-contents a { font-size: 12px; line-height: 1.55; color: #909090; transition: color .2s ease; }
 .table-of-contents a:hover, .table-of-contents a.active { color: #f4f4f4; }
-.story-column { width: min(485px, calc(100% - 48px)); margin-inline: auto; }
+.story-column { width: min(676px, calc(50vw - 40px)); margin-inline: auto; }
 .media-slot { width: 100%; overflow: hidden; border-radius: 8px; }
 .media-slot--16x9 { aspect-ratio: 16 / 9; }
 .media-slot--square { aspect-ratio: 1; }
@@ -291,12 +291,20 @@ article { margin-top: 40px; }
   .hero h1 { font-size: 56px; }
   .dek { font-size: 20px; }
 }
+@media (min-width: 1280px) {
+  .story-column, .narration-inline { width: min(676px, calc(50vw - 44px)); }
+}
 @media (max-width: 900px) {
   .site-header { height: 82px; padding: 0 24px; gap: 22px; }
   .header-actions { gap: 8px; }.try-button { padding: 11px 15px; font-size: 12px; }
   .hero { height: 140px; }
   .table-of-contents { left: 24px; width: 125px; }.table-of-contents a { font-size: 11px; }
-  .story-column { margin-left: max(180px, calc((100% - 485px) / 2 + 70px)); width: min(485px, calc(100% - 220px)); }
+}
+@media (min-width: 751px) and (max-width: 767px) {
+  .story-column, .narration-inline { width: calc(50vw - 28px); }
+}
+@media (max-width: 750px) {
+  .story-column, .narration-inline { width: calc(100% - 48px); margin-inline: auto; }
 }
 @media (max-width: 640px) {
   html { scroll-padding-top: 20px; }
@@ -307,8 +315,8 @@ article { margin-top: 40px; }
   .hero h1 { font-size: 39px; margin-top: 22px; }
   .dek { margin-top: 18px; font-size: 15px; }
   .table-of-contents { display: none; }
-  .story-column { width: calc(100% - 40px); margin: 0 auto; }
-  .narration-inline { width: calc(100% - 40px); margin-bottom: 30px; }
+  .story-column { width: calc(100% - 48px); margin: 0 auto; }
+  .narration-inline { width: calc(100% - 48px); margin-bottom: 30px; }
   .narration-controls { min-height: 42px; }
   .audio-play { width: 40px; height: 40px; }
   .audio-play svg { width: 20px; height: 20px; }
