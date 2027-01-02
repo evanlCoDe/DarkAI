@@ -86,6 +86,50 @@ document.querySelector(".skip-link").addEventListener("click", event => {
 window.addEventListener("hashchange", showRoute);
 showRoute();
 
+const contributorForm = document.querySelector(".contribute-form");
+const contributorSubmitButton = contributorForm.querySelector(".contribute-submit");
+const contributorSubmitLabel = contributorForm.querySelector("[data-contribute-submit-label]");
+const contributorSpinner = contributorForm.querySelector("[data-contribute-spinner]");
+const contributorStatus = document.querySelector("#contribute-form-status");
+let contributorSubmissionInProgress = false;
+
+contributorForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (contributorSubmissionInProgress || contributorSubmitButton.disabled) return;
+
+  contributorSubmissionInProgress = true;
+  contributorSubmitButton.disabled = true;
+  contributorSubmitButton.setAttribute("aria-busy", "true");
+  contributorSubmitLabel.textContent = "Submitting…";
+  contributorSpinner.hidden = false;
+  contributorStatus.textContent = "Submitting application…";
+  contributorStatus.hidden = false;
+
+  try {
+    const response = await fetch(contributorForm.action, {
+      method: "POST",
+      body: new FormData(contributorForm),
+      headers: { Accept: "application/json" }
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) {
+      throw new Error(`Formspree submission failed with status ${response.status}`);
+    }
+
+    contributorForm.reset();
+    contributorStatus.textContent = "Application submitted successfully. Thank you for your interest in contributing to Dark AI.";
+  } catch (error) {
+    console.error("Contributor application submission failed.", error);
+    contributorStatus.textContent = "Unable to submit your application. Please try again later.";
+  } finally {
+    contributorSubmissionInProgress = false;
+    contributorSubmitButton.disabled = false;
+    contributorSubmitButton.removeAttribute("aria-busy");
+    contributorSubmitLabel.textContent = "Submit application";
+    contributorSpinner.hidden = true;
+  }
+});
+
 const checkoutDialog = document.querySelector(".checkout-modal");
 const periods = document.querySelectorAll(".billing button");
 let checkoutTrigger = null;

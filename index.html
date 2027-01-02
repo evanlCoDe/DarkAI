@@ -628,13 +628,16 @@
           <h2 id="become-contributor-heading">Become a contributor</h2>
           <p>Share a little about your interests and experience.</p>
           <p class="contribute-intake-note" id="contribute-intake-note">
-            This form does not transmit or save responses. For contribution inquiries, contact <a href="https://www.instagram.com/only1.evan/" target="_blank" rel="noopener noreferrer">@only1.evan on Instagram</a>.
+            Interested in contributing to Dark AI? Submit your application using the form below. We'll review your application and contact you if there's a suitable opportunity.
+            <br><br>
+            You can also reach out directly on Instagram at <a href="https://www.instagram.com/only1.evan/" target="_blank" rel="noopener noreferrer">@only1.evan</a>.
           </p>
-          <form class="contribute-form" aria-describedby="contribute-intake-note">
+          <form class="contribute-form" action="https://formspree.io/f/maejzeva" method="POST" aria-describedby="contribute-intake-note contribute-form-status">
+            <input type="hidden" name="subject" value="Dark AI — New Contributor Application">
             <div class="contribute-form-grid">
               <div class="contribute-field">
                 <label for="contribute-name">Full name</label>
-                <input id="contribute-name" name="name" type="text" autocomplete="name" required>
+                <input id="contribute-name" name="name" type="text" maxlength="80" autocomplete="name" required>
               </div>
               <div class="contribute-field">
                 <label for="contribute-email">Email address</label>
@@ -691,7 +694,11 @@
                 <option>Prefer to discuss</option>
               </select>
             </div>
-            <button class="contribute-submit" type="submit" disabled aria-describedby="contribute-intake-note">Submit application</button>
+            <button class="contribute-submit" type="submit" aria-describedby="contribute-intake-note contribute-form-status">
+              <span data-contribute-submit-label>Submit application</span>
+              <span class="contribute-submit-spinner" data-contribute-spinner aria-hidden="true" hidden></span>
+            </button>
+            <p class="contribute-form-status" id="contribute-form-status" role="status" aria-live="polite" hidden></p>
           </form>
         </section>
       </article>
