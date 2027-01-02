@@ -128,8 +128,8 @@ article { margin-top: 40px; }
 .audio-skip-button:hover { color: white; background: transparent; transform: scale(1.08); }
 .audio-skip-button:active { transform: scale(.92); }
 .audio-icon-button svg { width: 19px; height: 19px; fill: currentColor; }
-.audio-icon-button .audio-skip-icon { width: 23px; height: 29px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.audio-icon-button .audio-skip-icon text { fill: currentColor; stroke: none; font: 600 8px Inter, Arial, sans-serif; }
+.audio-icon-button .audio-skip-icon { width: 20px; height: 25px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.audio-icon-button .audio-skip-icon text { fill: currentColor; stroke: none; font: 600 9px Inter, Arial, sans-serif; }
 .audio-play { width: 40px; height: 40px; color: white; background: #1b1b1b; }
 .audio-play:hover { background: #292929; }
 .audio-play svg { width: 20px; height: 20px; }
@@ -246,7 +246,7 @@ article { margin-top: 40px; }
 .narration-mini-bottom .audio-icon-button:hover { color: #ddd; background: transparent; }
 .narration-mini-bottom .audio-skip-button { color: #f7f7f7; }
 .narration-mini-bottom .audio-skip-button:hover { color: white; }
-.narration-mini-bottom .audio-icon-button .audio-skip-icon { width: 23px; height: 29px; }
+.narration-mini-bottom .audio-icon-button .audio-skip-icon { width: 20px; height: 25px; }
 .narration-mini-bottom .audio-play { width: 32px; height: 32px; color: #aaa; background: transparent; }
 .narration-mini-bottom .audio-play:hover { background: transparent; }
 .narration-mini-bottom .audio-play svg { width: 18px; height: 18px; }
@@ -314,7 +314,7 @@ article { margin-top: 40px; }
   .audio-play { width: 40px; height: 40px; }
   .audio-play svg { width: 20px; height: 20px; }
   .audio-icon-button { width: 32px; height: 38px; }
-  .audio-icon-button .audio-skip-icon { width: 22px; height: 28px; }
+  .audio-icon-button .audio-skip-icon { width: 20px; height: 25px; }
   .audio-inline-readout { min-width: 0; flex: 0 1 auto; font-size: 14px; }
   .audio-inline-readout.is-listening { font-size: 10px; }
   .audio-inline-readout [data-narration-duration] { margin-left: 2px; }
@@ -330,7 +330,7 @@ article { margin-top: 40px; }
   .narration-mini-transport { gap: clamp(10px, 3vw, 14px); }
   .narration-mini-actions { gap: 10px; }
   .narration-mini-bottom .audio-icon-button { width: 30px; height: 30px; }
-  .narration-mini-bottom .audio-icon-button .audio-skip-icon { width: 22px; height: 28px; }
+  .narration-mini-bottom .audio-icon-button .audio-skip-icon { width: 20px; height: 25px; }
   .narration-mini-bottom .audio-play { width: 30px; height: 30px; }
   .narration-mini-bottom .audio-play svg { width: 17px; height: 17px; }
   .narration-mini-bottom .audio-speed { min-width: 38px; height: 30px; font-size: 13px; }
