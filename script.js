@@ -398,6 +398,7 @@ document.querySelectorAll(".faq-page .faq-list details").forEach(detail => {
 const narration = document.querySelector("#article-narration");
 narration.preservesPitch = true;
 const inlineNarration = document.querySelector("#article-audio");
+const inlineNarrationReadout = document.querySelector("[data-narration-inline-readout]");
 const narrationMini = document.querySelector("[data-narration-mini]");
 const narrationError = document.querySelector("[data-narration-error]");
 const narrationSpeeds = [1, 1.5, 2, 0.5];
@@ -438,7 +439,8 @@ function syncNarrationControls() {
   document.querySelectorAll("[data-narration-duration]").forEach(label => {
     label.textContent = formatAudioTime(duration);
   });
-  document.querySelector("[data-narration-inline-readout]").textContent = narrationStarted
+  inlineNarrationReadout.classList.toggle("is-listening", !narrationStarted);
+  inlineNarrationReadout.textContent = narrationStarted
     ? `${formatAudioTime(currentTime)} / ${formatAudioTime(duration)}`
     : `Listen to article · ${formatAudioTime(duration)}`;
   document.querySelector("[data-narration-mini-time]").textContent =

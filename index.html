@@ -46,10 +46,10 @@
             <span class="audio-inline-readout" data-narration-inline-readout>Listen to article <span data-narration-duration>—:——</span></span>
             <span class="audio-divider" aria-hidden="true"></span>
             <button class="audio-icon-button" type="button" data-narration-skip="-10" aria-label="Skip backward 10 seconds">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v14L3 12zm10 0v14l-8-7z"/><text x="12" y="15.3">10</text></svg>
+              <svg class="audio-skip-icon" viewBox="0 0 24 30" aria-hidden="true"><path d="M8 7H3m0 0 4-4M3 7a9 9 0 1 1-1 10"/><text x="12" y="29" text-anchor="middle">10</text></svg>
             </button>
             <button class="audio-icon-button" type="button" data-narration-skip="10" aria-label="Skip forward 10 seconds">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5v14l8-7zM3 5v14l8-7z"/><text x="11.5" y="15.3">10</text></svg>
+              <svg class="audio-skip-icon" viewBox="0 0 24 30" aria-hidden="true"><path d="M16 7h5m0 0-4-4m4 4a9 9 0 1 0 1 10"/><text x="12" y="29" text-anchor="middle">10</text></svg>
             </button>
             <button class="audio-speed" type="button" data-narration-speed aria-label="Playback speed 1 times">1×</button>
           </div>
@@ -607,20 +607,24 @@
       </div>
       <input class="audio-progress mini-progress" type="range" min="0" max="1000" value="0" step="1" data-narration-progress aria-label="Seek article narration">
       <div class="narration-mini-bottom">
-        <button class="audio-icon-button" type="button" data-narration-skip="-10" aria-label="Skip backward 10 seconds">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v14L3 12zm10 0v14l-8-7z"/><text x="12" y="15.3">10</text></svg>
-        </button>
-        <button class="audio-icon-button audio-play" type="button" data-narration-play aria-label="Play article narration">
-          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
-        </button>
-        <button class="audio-icon-button" type="button" data-narration-skip="10" aria-label="Skip forward 10 seconds">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5v14l8-7zM3 5v14l8-7z"/><text x="11.5" y="15.3">10</text></svg>
-        </button>
-        <button class="audio-speed" type="button" data-narration-speed aria-label="Playback speed 1 times">1×</button>
-        <button class="audio-icon-button audio-return" type="button" data-narration-return aria-label="Return to article audio">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 4 13h5v6h6v-6h5z"/></svg>
-        </button>
+        <div class="narration-mini-transport">
+          <button class="audio-icon-button" type="button" data-narration-skip="-10" aria-label="Skip backward 10 seconds">
+            <svg class="audio-skip-icon" viewBox="0 0 24 30" aria-hidden="true"><path d="M8 7H3m0 0 4-4M3 7a9 9 0 1 1-1 10"/><text x="12" y="29" text-anchor="middle">10</text></svg>
+          </button>
+          <button class="audio-icon-button audio-play" type="button" data-narration-play aria-label="Play article narration">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+          </button>
+          <button class="audio-icon-button" type="button" data-narration-skip="10" aria-label="Skip forward 10 seconds">
+            <svg class="audio-skip-icon" viewBox="0 0 24 30" aria-hidden="true"><path d="M16 7h5m0 0-4-4m4 4a9 9 0 1 0 1 10"/><text x="12" y="29" text-anchor="middle">10</text></svg>
+          </button>
+        </div>
+        <div class="narration-mini-actions">
+          <button class="audio-speed" type="button" data-narration-speed aria-label="Playback speed 1 times">1×</button>
+          <button class="audio-icon-button audio-return" type="button" data-narration-return aria-label="Return to article audio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
       </div>
     </aside>
     <dialog class="download-modal" aria-labelledby="download-modal-title" aria-describedby="download-modal-description">

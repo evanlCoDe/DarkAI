@@ -99,14 +99,14 @@ article { margin-top: 40px; }
 .dek { color: #b8b8b8; font-size: 16px; margin: 25px 0 0; line-height: 1.4; }
 
 .narration-inline {
-  width: min(485px, calc(100% - 48px));
+  width: min(386px, calc(100% - 48px));
   margin: 4px auto 36px;
   color: #f7f7f7;
 }
-.narration-controls { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.narration-controls { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
 .audio-icon-button {
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   flex: 0 0 auto;
   display: inline-grid;
   place-items: center;
@@ -121,31 +121,33 @@ article { margin-top: 40px; }
 .audio-icon-button:hover { color: white; background: #1b1b1b; }
 .audio-icon-button:active { transform: scale(.94); }
 .audio-icon-button svg { width: 19px; height: 19px; fill: currentColor; }
-.audio-icon-button svg text { fill: #000; font: 700 6px Inter, Arial, sans-serif; }
-.audio-play { width: 38px; height: 38px; color: white; background: #1b1b1b; }
+.audio-icon-button .audio-skip-icon { width: 27px; height: 34px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.audio-icon-button .audio-skip-icon text { fill: currentColor; stroke: none; font: 600 8px Inter, Arial, sans-serif; }
+.audio-play { width: 64px; height: 64px; color: white; background: #1b1b1b; }
 .audio-play:hover { background: #292929; }
-.audio-play svg { width: 20px; height: 20px; }
+.audio-play svg { width: 25px; height: 25px; }
 .audio-play .icon-pause { display: none; }
 .audio-play.is-playing .icon-play { display: none; }
 .audio-play.is-playing .icon-pause { display: block; }
 .audio-inline-readout {
-  min-width: 114px;
-  color: #aaa;
-  font-size: 12px;
+  min-width: 0;
+  color: #f0f0f0;
+  font-size: 22px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.audio-inline-readout [data-narration-duration] { margin-left: 5px; color: #777; }
-.audio-divider { width: 1px; height: 19px; flex: 0 0 auto; background: #444; }
+.audio-inline-readout.is-listening { color: #bdbdbd; font-size: 13px; }
+.audio-inline-readout [data-narration-duration] { margin-left: 5px; color: inherit; }
+.audio-divider { width: 1px; height: 30px; flex: 0 0 auto; background: #444; }
 .audio-speed {
-  min-width: 49px;
-  height: 29px;
-  padding: 0 8px;
-  border: 1px solid #454545;
-  border-radius: 999px;
-  color: #ddd;
+  min-width: 96px;
+  height: 52px;
+  padding: 0 14px;
+  border: 2px solid #bdbdbd;
+  border-radius: 18px;
+  color: #f4f4f4;
   background: transparent;
-  font-size: 11px;
+  font-size: 25px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: border-color .18s ease, background .18s ease;
@@ -154,33 +156,33 @@ article { margin-top: 40px; }
 .audio-progress {
   --progress: 0%;
   width: 100%;
-  height: 14px;
+  height: 18px;
   display: block;
-  margin: 7px 0 0;
+  margin: 22px 0 0;
   padding: 0;
   appearance: none;
   background: transparent;
   cursor: pointer;
 }
 .audio-progress::-webkit-slider-runnable-track {
-  height: 2px;
+  height: 3px;
   border-radius: 2px;
   background: linear-gradient(to right, #eee var(--progress), #383838 var(--progress));
 }
-.audio-progress::-moz-range-track { height: 2px; border-radius: 2px; background: #383838; }
-.audio-progress::-moz-range-progress { height: 2px; border-radius: 2px; background: #eee; }
+.audio-progress::-moz-range-track { height: 3px; border-radius: 2px; background: #383838; }
+.audio-progress::-moz-range-progress { height: 3px; border-radius: 2px; background: #eee; }
 .audio-progress::-webkit-slider-thumb {
-  width: 8px;
-  height: 8px;
-  margin-top: -3px;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
   appearance: none;
   border: 0;
   border-radius: 50%;
   background: white;
-  opacity: 0;
+  opacity: 1;
   transition: opacity .16s ease;
 }
-.audio-progress::-moz-range-thumb { width: 8px; height: 8px; border: 0; border-radius: 50%; background: white; opacity: 0; }
+.audio-progress::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: white; opacity: 1; }
 .audio-progress:hover::-webkit-slider-thumb, .audio-progress:focus-visible::-webkit-slider-thumb { opacity: 1; }
 .audio-progress:hover::-moz-range-thumb, .audio-progress:focus-visible::-moz-range-thumb { opacity: 1; }
 .audio-error { margin: 5px 0 0; color: #d5a39d; font-size: 12px; }
@@ -189,10 +191,14 @@ article { margin-top: 40px; }
   z-index: 30;
   left: 50%;
   bottom: 24px;
-  width: min(420px, calc(100vw - 32px));
-  padding: 14px 18px 12px;
+  width: min(880px, calc(100vw - 32px));
+  min-height: 204px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 36px 20px;
   border: 1px solid #353535;
-  border-radius: 19px;
+  border-radius: 44px;
   color: #f4f4f4;
   background: rgba(0, 0, 0, .92);
   backdrop-filter: blur(16px);
@@ -209,28 +215,37 @@ article { margin-top: 40px; }
   pointer-events: auto;
   transform: translate(-50%, 0);
 }
-.narration-mini-top { display: flex; align-items: center; gap: 12px; min-height: 24px; }
-.narration-mini-top strong { overflow: hidden; margin-right: auto; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-.narration-mini-top > span { color: #999; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.narration-mini-top { display: flex; align-items: center; gap: 30px; min-height: 32px; }
+.narration-mini-top strong { overflow: hidden; margin-right: auto; font-size: 23px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.narration-mini-top > span { color: #999; font-size: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .audio-mini-close {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   color: #999;
   background: transparent;
-  font-size: 22px;
+  font-size: 28px;
   line-height: 1;
   cursor: pointer;
 }
 .audio-mini-close:hover { color: white; background: #222; }
-.mini-progress { margin: 8px 0 4px; }
-.narration-mini-bottom { display: flex; align-items: center; justify-content: center; gap: 13px; }
-.narration-mini-bottom .audio-icon-button { width: 32px; height: 32px; color: #bbb; }
-.narration-mini-bottom .audio-play { color: white; }
-.narration-mini-bottom .audio-speed { margin-left: 4px; }
-.audio-return { margin-left: 2px; }
+.mini-progress { margin: 16px 0 24px; }
+.narration-mini-bottom { display: flex; align-items: center; justify-content: space-between; }
+.narration-mini-transport, .narration-mini-actions { display: flex; align-items: center; }
+.narration-mini-transport { gap: clamp(24px, 5.5vw, 58px); }
+.narration-mini-actions { gap: 36px; }
+.narration-mini-bottom .audio-icon-button { width: 40px; height: 40px; color: #999; }
+.narration-mini-bottom .audio-icon-button:hover { color: #ddd; background: transparent; }
+.narration-mini-bottom .audio-icon-button .audio-skip-icon { width: 29px; height: 36px; }
+.narration-mini-bottom .audio-play { width: 40px; height: 40px; color: #aaa; background: transparent; }
+.narration-mini-bottom .audio-play:hover { background: transparent; }
+.narration-mini-bottom .audio-play svg { width: 21px; height: 21px; }
+.narration-mini-bottom .audio-speed { min-width: 50px; height: 40px; padding: 0; border: 0; border-radius: 0; color: #999; font-size: 20px; }
+.narration-mini-bottom .audio-speed:hover { color: #ddd; background: transparent; }
+.audio-return { margin-left: 0; }
+.audio-return svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 
 
 
@@ -286,16 +301,31 @@ article { margin-top: 40px; }
   .dek { margin-top: 18px; font-size: 15px; }
   .table-of-contents { display: none; }
   .story-column { width: calc(100% - 40px); margin: 0 auto; }
-  .narration-inline { width: calc(100% - 40px); margin-bottom: 30px; }
-  .narration-controls { gap: 5px; }
-  .audio-play { width: 34px; height: 34px; }
-  .audio-icon-button { width: 27px; height: 32px; }
-  .audio-inline-readout { min-width: 0; flex: 1 1 auto; font-size: 10px; }
+  .narration-inline { width: calc(100% - 32px); margin-bottom: 30px; }
+  .narration-controls { min-height: 52px; }
+  .audio-play { width: 52px; height: 52px; }
+  .audio-play svg { width: 22px; height: 22px; }
+  .audio-icon-button { width: 34px; height: 42px; }
+  .audio-icon-button .audio-skip-icon { width: 24px; height: 31px; }
+  .audio-inline-readout { min-width: 0; flex: 0 1 auto; font-size: 19px; }
+  .audio-inline-readout.is-listening { font-size: 11px; }
   .audio-inline-readout [data-narration-duration] { margin-left: 2px; }
-  .audio-speed { min-width: 42px; height: 27px; padding: 0 5px; font-size: 10px; }
-  .narration-mini { bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100vw - 24px); padding: 12px 14px 10px; border-radius: 17px; }
-  .narration-mini-bottom { gap: 10px; }
-  .narration-mini-bottom .audio-icon-button { width: 30px; height: 30px; }
+  .audio-divider { height: 24px; }
+  .audio-speed { min-width: 70px; height: 42px; padding: 0 9px; border-radius: 15px; font-size: 20px; }
+  .audio-progress { margin-top: 14px; }
+  .narration-mini { bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100vw - 24px); min-height: 184px; padding: 14px 18px 18px; border-radius: 34px; }
+  .narration-mini-top { gap: 12px; min-height: 28px; }
+  .narration-mini-top strong { font-size: 17px; }
+  .narration-mini-top > span { font-size: 14px; }
+  .audio-mini-close { width: 28px; height: 28px; font-size: 24px; }
+  .mini-progress { margin: 12px 0 20px; }
+  .narration-mini-transport { gap: clamp(14px, 5vw, 24px); }
+  .narration-mini-actions { gap: 12px; }
+  .narration-mini-bottom .audio-icon-button { width: 34px; height: 36px; }
+  .narration-mini-bottom .audio-icon-button .audio-skip-icon { width: 25px; height: 32px; }
+  .narration-mini-bottom .audio-play { width: 34px; height: 36px; }
+  .narration-mini-bottom .audio-play svg { width: 18px; height: 18px; }
+  .narration-mini-bottom .audio-speed { min-width: 40px; height: 36px; font-size: 16px; }
   .prose p, .story-section p { font-size: 15px; line-height: 1.55; margin-bottom: 18px; }
   .prose .announcement { margin-bottom: 23px; }
   .section-list { margin-top: 54px; }.story-section { margin-bottom: 55px; }
