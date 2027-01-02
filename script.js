@@ -197,3 +197,123 @@ memoryUsage?.addEventListener("input", () => {
 memoryCleanup?.addEventListener("change", updateMemoryDemo);
 memoryOptimize?.addEventListener("click", optimizeMemoryDemo);
 if (memoryPlan && memoryUsage) updateMemoryDemo();
+
+// Public promotions intentionally contain no redemption codes or private validation fields.
+// Public promotion records may use these fields:
+// id, name, description, rewardType, creditAmount, eligiblePlans,
+// targetTier, upgradeDuration, discountPercent, discountDuration,
+// startDate, endDate, redemptionDeadline, holiday, terms, publicationStatus.
+// Never add redemption codes or private validation fields.
+const publicPromotions = [];
+
+function publicPromotionStatus(promotion, now = new Date()) {
+  if (promotion.publicationStatus !== "published") return "Coming soon";
+  const start = promotion.startDate ? new Date(promotion.startDate) : null;
+  const end = promotion.endDate ? new Date(promotion.endDate) : null;
+  if (start && now < start) return "Coming soon";
+  if (end && now > end) return "Expired";
+  return "Available now";
+}
+
+function easterSunday(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+
+function nthWeekday(year, monthIndex, weekday, occurrence) {
+  const first = new Date(year, monthIndex, 1);
+  const offset = (weekday - first.getDay() + 7) % 7;
+  return new Date(year, monthIndex, 1 + offset + (occurrence - 1) * 7);
+}
+
+function lastWeekday(year, monthIndex, weekday) {
+  const last = new Date(year, monthIndex + 1, 0);
+  const offset = (last.getDay() - weekday + 7) % 7;
+  return new Date(year, monthIndex, last.getDate() - offset);
+}
+
+function addDays(date, days) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+function usHolidayCalendar(year) {
+  const easter = easterSunday(year);
+  const thanksgiving = nthWeekday(year, 10, 4, 4);
+  return [
+    ["New Year's Day", new Date(year, 0, 1), "Confirmed 500-credit annual reward", "credit"],
+    ["Martin Luther King Jr. Day", nthWeekday(year, 0, 1, 3), "No promotion currently announced", "none"],
+    ["Valentine's Day", new Date(year, 1, 14), "No promotion currently announced", "none"],
+    ["Presidents' Day", nthWeekday(year, 1, 1, 3), "No promotion currently announced", "none"],
+    ["Easter", easter, "No promotion currently announced", "none"],
+    ["Memorial Day", lastWeekday(year, 4, 1), "No promotion currently announced", "none"],
+    ["Juneteenth", new Date(year, 5, 19), "No promotion currently announced", "none"],
+    ["Independence Day", new Date(year, 6, 4), "No promotion currently announced", "none"],
+    ["Labor Day", nthWeekday(year, 8, 1, 1), "No promotion currently announced", "none"],
+    ["Halloween", new Date(year, 9, 31), "No promotion currently announced", "none"],
+    ["Veterans Day", new Date(year, 10, 11), "No promotion currently announced", "none"],
+    ["Thanksgiving", thanksgiving, "No promotion currently announced", "none"],
+    ["Black Friday", addDays(thanksgiving, 1), "No promotion currently announced", "none"],
+    ["Cyber Monday", addDays(thanksgiving, 4), "No promotion currently announced", "none"],
+    ["Christmas Eve", new Date(year, 11, 24), "No promotion currently announced", "none"],
+    ["Christmas Day", new Date(year, 11, 25), "Confirmed 250-credit annual reward", "credit"],
+    ["New Year's Eve", new Date(year, 11, 31), "No promotion currently announced", "none"]
+  ];
+}
+
+function renderPromotions() {
+  const list = document.querySelector("#promotion-list");
+  if (!list) return;
+  if (publicPromotions.length === 0) {
+    list.className = "promo-empty";
+    list.textContent = "No promotions are currently available. Check back for upcoming seasonal offers and rewards.";
+  }
+}
+
+function renderHolidayCalendar(year) {
+  const grid = document.querySelector("#holiday-grid");
+  if (!grid) return;
+  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  grid.replaceChildren();
+  usHolidayCalendar(year).forEach(([name, date, reward, kind]) => {
+    const card = document.createElement("article");
+    card.className = "holiday-card";
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+    const time = document.createElement("time");
+    time.dateTime = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    time.textContent = `${monthNames[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+    const detail = document.createElement("p");
+    detail.textContent = reward;
+    if (kind === "credit") detail.className = "reward-confirmed";
+    card.append(heading, time, detail);
+    grid.append(card);
+  });
+}
+
+const holidayYear = document.querySelector("#holiday-year");
+if (holidayYear) {
+  const nowYear = new Date().getFullYear();
+  for (let year = nowYear - 1; year <= nowYear + 2; year++) {
+    const option = document.createElement("option");
+    option.value = String(year);
+    option.textContent = String(year);
+    option.selected = year === nowYear;
+    holidayYear.append(option);
+  }
+  holidayYear.addEventListener("change", () => renderHolidayCalendar(Number(holidayYear.value)));
+  renderHolidayCalendar(nowYear);
+  renderPromotions();
+}
