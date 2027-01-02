@@ -86,7 +86,73 @@ document.querySelector(".skip-link").addEventListener("click", event => {
 window.addEventListener("hashchange", showRoute);
 showRoute();
 
+const checkoutDialog = document.querySelector(".checkout-modal");
 const periods = document.querySelectorAll(".billing button");
+let checkoutTrigger = null;
+const checkoutPlanNames = document.querySelectorAll("[data-checkout-plan-name]");
+const checkoutPlanLabel = document.querySelector("[data-checkout-selected-plan]");
+const checkoutPeriodLabel = document.querySelector("[data-checkout-period]");
+const checkoutTotalLabel = document.querySelector("[data-checkout-total]");
+const checkoutTotalDetail = document.querySelector("[data-checkout-total-detail]");
+const checkoutBenefits = document.querySelector("[data-checkout-benefits]");
+let selectedCheckoutPlan = null;
+
+function updateCheckoutSummary() {
+  if (!selectedCheckoutPlan) return;
+  const isAnnual = document.querySelector('.billing button[aria-pressed="true"]') === periods[1];
+  const monthlyPrice = Number(selectedCheckoutPlan.querySelector("[data-price]").dataset.price);
+  const total = isAnnual ? monthlyPrice * 0.8 * 12 : monthlyPrice;
+  const planName = selectedCheckoutPlan.querySelector("h2").textContent;
+
+  checkoutPlanNames.forEach(element => { element.textContent = planName; });
+  checkoutPlanLabel.textContent = planName;
+  checkoutPeriodLabel.textContent = isAnnual ? "Annual" : "Monthly";
+  checkoutTotalLabel.textContent = "$" + total.toLocaleString("en-US");
+  checkoutTotalDetail.textContent = isAnnual ? "USD · billed once annually" : "USD · billed monthly";
+  checkoutBenefits.replaceChildren(...[...selectedCheckoutPlan.querySelectorAll("ul li")].map(item => {
+    const benefit = document.createElement("li");
+    benefit.textContent = item.textContent;
+    return benefit;
+  }));
+}
+
+function closeCheckout() {
+  if (!checkoutDialog.open || checkoutDialog.hasAttribute("data-closing")) return;
+  checkoutDialog.setAttribute("data-closing", "");
+}
+
+document.querySelectorAll("[data-checkout-plan]").forEach(button => {
+  button.addEventListener("click", () => {
+    checkoutTrigger = button;
+    selectedCheckoutPlan = button.closest(".plans section");
+    updateCheckoutSummary();
+    if (!checkoutDialog.open) checkoutDialog.showModal();
+  });
+});
+
+document.querySelector("[data-checkout-close]").addEventListener("click", closeCheckout);
+checkoutDialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeCheckout();
+});
+checkoutDialog.addEventListener("click", event => {
+  if (event.target !== checkoutDialog) return;
+  const bounds = checkoutDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) {
+    closeCheckout();
+  }
+});
+checkoutDialog.addEventListener("animationend", event => {
+  if (event.target === checkoutDialog && event.animationName === "checkout-modal-out") {
+    checkoutDialog.close();
+  }
+});
+checkoutDialog.addEventListener("close", () => {
+  checkoutDialog.removeAttribute("data-closing");
+  checkoutTrigger?.focus();
+});
+
 periods.forEach((button, index) => button.addEventListener("click", () => {
   const annual = index === 1;
   periods.forEach(option => option.setAttribute("aria-pressed", option === button));
@@ -96,6 +162,7 @@ periods.forEach((button, index) => button.addEventListener("click", () => {
     price.closest("section").querySelector("small").textContent =
       annual ? "$" + monthly * 12 + " billed annually" : "Billed monthly";
   });
+  updateCheckoutSummary();
 }));
 
 const balance = document.querySelector("#balance");

@@ -51,7 +51,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset:
 .download-modal[open][data-closing] { animation: download-modal-out .2s ease-in both; }
 .download-modal[open][data-closing]::backdrop { animation: download-backdrop-out .2s ease-in both; }
 .download-modal::backdrop { background: #000b; backdrop-filter: blur(8px); }
-.download-modal__close {
+.download-modal__close, .checkout-modal__close {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -67,8 +67,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset:
   cursor: pointer;
   transition: color .2s ease, background .2s ease;
 }
-.download-modal__close:hover { color: #fff; background: #ffffff14; }
-.download-modal__close span { font-size: 24px; line-height: 1; }
+.download-modal__close:hover, .checkout-modal__close:hover { color: #fff; background: #ffffff14; }
+.download-modal__close span, .checkout-modal__close span { font-size: 24px; line-height: 1; }
 .download-modal__logo { display: block; width: 88px; height: 88px; margin: 0 auto 18px; object-fit: contain; }
 .download-modal h2 { margin: 0 0 16px; font-size: 27px; font-weight: 500; letter-spacing: -.6px; line-height: 1.25; }
 .download-modal p { margin: 0 0 14px; color: #bcb8c4; font-size: 14px; line-height: 1.7; }
@@ -89,6 +89,58 @@ button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset:
 @keyframes download-modal-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 @keyframes download-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes download-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+
+.checkout-modal {
+  position: fixed;
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: auto;
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: #f7f7f7;
+  background: #050505;
+  box-shadow: 0 28px 100px #000b;
+}
+.checkout-modal[open] { animation: checkout-modal-in .28s cubic-bezier(.2,.8,.2,1) both; }
+.checkout-modal[open]::backdrop { animation: download-backdrop-in .28s ease-out both; }
+.checkout-modal[open][data-closing] { animation: checkout-modal-out .2s ease-in both; }
+.checkout-modal[open][data-closing]::backdrop { animation: download-backdrop-out .2s ease-in both; }
+.checkout-modal::backdrop { background: #000c; backdrop-filter: blur(8px); }
+.checkout-modal__close { position: absolute; top: 14px; right: 14px; }
+.checkout-modal__heading { text-align: center; padding: 8px 26px 0; }
+.checkout-modal__heading h2 { margin: 0 0 8px; font-size: 27px; font-weight: 450; letter-spacing: -.6px; }
+.checkout-modal__heading > p:last-child { margin: 0; color: var(--muted); font-size: 13px; }
+.checkout-eyebrow { margin: 0 0 7px; color: #999; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.checkout-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 24px 0 20px;
+  padding: 18px;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  background: #080808;
+}
+.checkout-summary > div { display: flex; flex-direction: column; gap: 4px; }
+.checkout-summary span { color: var(--muted); font-size: 12px; }
+.checkout-summary strong { font-size: 14px; font-weight: 500; }
+.checkout-summary .checkout-total { grid-column: 1 / -1; flex-direction: row; align-items: baseline; justify-content: space-between; padding-top: 12px; border-top: 1px solid #292929; }
+.checkout-summary .checkout-total strong { font-size: 26px; letter-spacing: -.04em; }
+.checkout-summary > small { grid-column: 1 / -1; margin-top: -12px; color: #888; font-size: 11px; text-align: right; }
+.checkout-benefits { margin: 0 0 20px; }
+.checkout-benefits h3, .checkout-production h3 { margin: 0 0 10px; font-size: 15px; font-weight: 500; }
+.checkout-benefits ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
+.checkout-benefits li { position: relative; padding-left: 15px; color: #c3c3c3; font-size: 12px; line-height: 1.5; }
+.checkout-benefits li::before { content: ""; position: absolute; top: .55em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #aaa; }
+.checkout-production { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; border: 1px solid #292929; border-radius: 16px; }
+.checkout-production .checkout-eyebrow { margin-bottom: 5px; }
+.checkout-production h3 { margin-bottom: 6px; }
+.checkout-production p:not(.checkout-eyebrow) { max-width: 350px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.checkout-subscribe { flex: 0 0 auto; padding: 10px 18px; border: 0; border-radius: 999px; color: #999; background: #202020; font-size: 12px; cursor: not-allowed; }
+@keyframes checkout-modal-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes checkout-modal-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 
 main { position: relative; }
 article { margin-top: 40px; }
@@ -826,3 +878,16 @@ article:not([hidden]) { animation: enter .32s ease-out; }
   .holiday-row p { text-align: left; }
 }
 @media (max-width: 440px) { .hero { height: auto; margin-bottom: 52px; } }
+@media (max-width: 540px) {
+  .checkout-modal { width: calc(100% - 20px); max-height: calc(100dvh - 20px); padding: 28px 18px 18px; border-radius: 20px; }
+  .checkout-modal__heading { padding: 4px 18px 0; }
+  .checkout-modal__heading h2 { font-size: 22px; }
+  .checkout-summary { gap: 12px; margin: 20px 0 18px; padding: 14px; }
+  .checkout-benefits ul { grid-template-columns: 1fr; gap: 7px; }
+  .checkout-production { align-items: flex-start; flex-direction: column; padding: 15px; }
+  .checkout-subscribe { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .checkout-modal[open], .checkout-modal[open]::backdrop, .checkout-modal[open][data-closing],
+  .checkout-modal[open][data-closing]::backdrop { animation-duration: .01ms; }
+}

@@ -513,7 +513,7 @@
               <li>500 MB memory pool</li>
               <li>Everything in Standard</li><li>10× Standard daily credits</li>
             </ul>
-            <button class="try-button" disabled aria-describedby="plus-purchase-note">Purchase Plus</button>
+            <button class="try-button" type="button" data-checkout-plan="Plus" aria-describedby="plus-purchase-note">Purchase Plus</button>
             <small class="purchase-note" id="plus-purchase-note">Purchases and code delivery are unavailable.</small>
 
           </section>
@@ -527,7 +527,7 @@
               <li>1 GB memory pool</li>
               <li>Everything in Plus</li><li>20× Standard daily credits</li>
             </ul>
-            <button class="try-button" disabled aria-describedby="pro-purchase-note">Purchase Pro</button>
+            <button class="try-button" type="button" data-checkout-plan="Pro" aria-describedby="pro-purchase-note">Purchase Pro</button>
             <small class="purchase-note" id="pro-purchase-note">Purchases and code delivery are unavailable.</small>
 
           </section>
@@ -541,12 +541,12 @@
               <li>2 GB memory pool</li>
               <li>Everything in Pro</li><li>50× Standard daily credits</li>
             </ul>
-            <button class="try-button" disabled aria-describedby="max-purchase-note">Purchase Max</button>
+            <button class="try-button" type="button" data-checkout-plan="Max" aria-describedby="max-purchase-note">Purchase Max</button>
             <small class="purchase-note" id="max-purchase-note">Purchases and code delivery are unavailable.</small>
 
           </section>
         </div>
-        <p class="purchase-status" role="status">Checkout, subscription code delivery, and paid-tier activation are unavailable through this site. The steps below describe the intended process.</p>
+        <p class="purchase-status" role="status">Production checkout and paid-tier activation are unavailable through this site. No payment details are collected or processed.</p>
         <section class="activation-guide" aria-labelledby="activation-heading">
           <h2 id="activation-heading">How subscription activation works</h2>
           <ol>
@@ -770,12 +770,39 @@
         <span aria-hidden="true">×</span>
       </button>
       <img class="download-modal__logo" src="./assets/dark-ai-icon.png" alt="Dark AI logo">
-      <h2 id="download-modal-title">Dark AI for macOS</h2>
+      <h2 id="download-modal-title">Download not available yet</h2>
       <div id="download-modal-description">
-        <p>A public macOS download is not available through this site.</p>
-        <p>For product inquiries, contact <a href="https://www.instagram.com/only1.evan/" target="_blank" rel="noopener noreferrer">@only1.evan on Instagram</a>.</p>
+        <p>Dark AI is not yet available for public download. Please check back later.</p>
       </div>
-      <button class="download-modal__confirm" type="button" data-modal-close autofocus>Got it</button>
+      <button class="download-modal__confirm" type="button" data-modal-close autofocus>Close</button>
+    </dialog>
+    <dialog class="checkout-modal" aria-labelledby="checkout-title">
+      <button class="checkout-modal__close" type="button" aria-label="Close checkout" data-checkout-close>
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="checkout-modal__heading">
+        <p class="checkout-eyebrow">Dark AI subscription</p>
+        <h2 id="checkout-title">Subscribe to <span data-checkout-plan-name>Plus</span></h2>
+        <p>Review your plan and billing details.</p>
+      </div>
+      <div class="checkout-summary" aria-label="Selected subscription">
+        <div><span>Plan</span><strong data-checkout-selected-plan>Plus</strong></div>
+        <div><span>Billing period</span><strong data-checkout-period>Monthly</strong></div>
+        <div class="checkout-total"><span>Total</span><strong data-checkout-total>$15</strong></div>
+        <small data-checkout-total-detail>USD · billed monthly</small>
+      </div>
+      <section class="checkout-benefits" aria-labelledby="checkout-benefits-title">
+        <h3 id="checkout-benefits-title">Included with <span data-checkout-plan-name>Plus</span></h3>
+        <ul data-checkout-benefits></ul>
+      </section>
+      <section class="checkout-production" aria-labelledby="production-checkout-title">
+        <div>
+          <p class="checkout-eyebrow">Production checkout</p>
+          <h3 id="production-checkout-title">Production checkout unavailable</h3>
+          <p id="checkout-availability">Production payment processing is not configured. This site does not collect or process payment details. Subscription codes are issued only after a successfully verified payment.</p>
+        </div>
+        <button class="checkout-subscribe" type="button" disabled aria-describedby="checkout-availability">Subscribe</button>
+      </section>
     </dialog>
     <script src="./script.js"></script>
   </body>
