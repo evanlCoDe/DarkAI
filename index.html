@@ -647,24 +647,27 @@
                 <input id="career-portfolio" name="portfolio" type="url" autocomplete="url" placeholder="https://">
               </div>
 
-              <div class="career-field">
-                <label for="career-position">Preferred position</label>
-                <select id="career-position" name="preferred_position" required>
-                  <option value="">Select a position</option>
-                  <option>Artificial intelligence and local model inference</option>
-                  <option>macOS application development</option>
-                  <option>Swift and SwiftUI development</option>
-                  <option>Computer automation</option>
-                  <option>Computer vision</option>
-                  <option>Speech recognition</option>
-                  <option>Website development</option>
-                  <option>UI and UX design</option>
-                  <option>Performance optimization</option>
-                  <option>Software testing and quality assurance</option>
-                  <option>Technical documentation</option>
-                  <option>Other</option>
-                </select>
+            </div>
+
+            <fieldset class="career-positions">
+              <legend>Preferred position</legend>
+              <div class="career-position-grid">
+                <label><input type="radio" name="preferred_position" value="Artificial intelligence and local model inference" required> Artificial intelligence and local model inference</label>
+                <label><input type="radio" name="preferred_position" value="macOS application development" required> macOS application development</label>
+                <label><input type="radio" name="preferred_position" value="Swift and SwiftUI development" required> Swift and SwiftUI development</label>
+                <label><input type="radio" name="preferred_position" value="Computer automation" required> Computer automation</label>
+                <label><input type="radio" name="preferred_position" value="Computer vision" required> Computer vision</label>
+                <label><input type="radio" name="preferred_position" value="Speech recognition" required> Speech recognition</label>
+                <label><input type="radio" name="preferred_position" value="Website development" required> Website development</label>
+                <label><input type="radio" name="preferred_position" value="UI and UX design" required> UI and UX design</label>
+                <label><input type="radio" name="preferred_position" value="Performance optimization" required> Performance optimization</label>
+                <label><input type="radio" name="preferred_position" value="Software testing and quality assurance" required> Software testing and quality assurance</label>
+                <label><input type="radio" name="preferred_position" value="Technical documentation" required> Technical documentation</label>
+                <label><input type="radio" name="preferred_position" value="Other" required> Other</label>
               </div>
+            </fieldset>
+
+            <div class="career-form-grid">
               <div class="career-field">
                 <label for="career-hourly-pay">Expected hourly pay <span>(optional)</span></label>
                 <input id="career-hourly-pay" name="expected_hourly_pay" type="text" placeholder="Enter an amount or “negotiable”">

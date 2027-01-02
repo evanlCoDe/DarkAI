@@ -493,9 +493,14 @@ article:not([hidden]) { animation: enter .32s ease-out; }
 .career-field textarea { min-height: 88px; resize: vertical; }
 .career-field input::placeholder { color: #777; }
 .career-field input:focus-visible, .career-field textarea:focus-visible, .career-field select:focus-visible,
-.career-submit:focus-visible {
+.career-position-grid input:focus-visible, .career-submit:focus-visible {
   outline: 2px solid #aaa; outline-offset: 3px;
 }
+.career-positions { border: 0; margin: 0 0 24px; padding: 0; }
+.career-positions legend { margin-bottom: 12px; color: #eee; font-size: 14px; }
+.career-position-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; }
+.career-position-grid label { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; color: #bbb; font-size: 14px; }
+.career-position-grid input { flex: 0 0 auto; margin: 3px 0 0; accent-color: white; }
 .career-submit {
   border: 1px solid #444; border-radius: 999px; padding: 12px 20px;
   background: #171717; color: #888; font: inherit; font-size: 14px; cursor: not-allowed;
@@ -873,7 +878,7 @@ article:not([hidden]) { animation: enter .32s ease-out; }
 @media (max-width: 640px) {
   .careers-page, .company-page { width: calc(100% - 40px); }
   .careers-page header p { font-size: 15px; }
-  .career-areas-grid, .company-mission-grid, .career-form-grid { grid-template-columns: 1fr; }
+  .career-areas-grid, .company-mission-grid, .career-form-grid, .career-position-grid { grid-template-columns: 1fr; }
   .founder-profile { align-items: flex-start; padding: 19px; }
 }
 @media (max-width: 540px) { .plans { grid-template-columns: 1fr; } }
