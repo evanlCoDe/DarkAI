@@ -17,10 +17,12 @@
       <nav class="primary" aria-label="Main">
         <a href="#home">Home</a>
         <a href="#technology">Technology</a>
+        <a href="#memory">Memory Pool</a>
         <a href="#pricing">Pricing</a>
         <a href="#credits">Credits</a>
-        <a href="#memory">Memory Pool</a>
         <a href="#promotions">Promotions &amp; Rewards</a>
+        <a href="#contribute">Contribute</a>
+        <a href="#company">Company</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
@@ -596,6 +598,143 @@
         <p>Rewards go straight into your bonus balance, so your total can exceed 800. The daily refill still applies only to regular credits.</p>
         <h2>Why use credits?</h2>
         <p>Credits give each plan a daily usage allowance. A short command uses less of it than a long sequence of actions. AI inference runs locally, so the credit amount measures task work and doesn’t represent an external AI bill. <a href="#pricing">Compare plan limits →</a></p>
+      </article>
+
+      <article class="page contribute-page" id="contribute" hidden>
+        <header>
+          <h1>Help build the future of Dark AI.</h1>
+          <p>Join us in developing a new way for people to interact with their computers.</p>
+        </header>
+        <p>Dark AI welcomes developers and individuals interested in contributing to the project’s development. There are many ways to help, from engineering and design to testing and documentation.</p>
+        <p>These are project contribution opportunities, not a paid employment listing. No compensation terms have been established.</p>
+
+        <section aria-labelledby="contribution-areas-heading">
+          <h2 id="contribution-areas-heading">Ways to contribute</h2>
+          <ul class="contribution-grid">
+            <li>Artificial intelligence and local model inference</li>
+            <li>macOS application development</li>
+            <li>Swift and SwiftUI development</li>
+            <li>Computer automation</li>
+            <li>Computer vision</li>
+            <li>Speech recognition</li>
+            <li>Website development</li>
+            <li>UI and UX design</li>
+            <li>Performance optimization</li>
+            <li>Software testing and quality assurance</li>
+            <li>Technical documentation</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="become-contributor-heading">
+          <h2 id="become-contributor-heading">Become a contributor</h2>
+          <p>Share a little about your interests and experience. Online application submission is not available yet.</p>
+          <p class="contribute-intake-note" id="contribute-intake-note">
+            No secure application endpoint is configured. This form does not send or save your entries. To ask about contributing, contact <a href="https://www.instagram.com/only1.evan/" target="_blank" rel="noopener noreferrer">@only1.evan on Instagram</a>.
+          </p>
+          <form class="contribute-form" aria-describedby="contribute-intake-note">
+            <div class="contribute-form-grid">
+              <div class="contribute-field">
+                <label for="contribute-name">Full name</label>
+                <input id="contribute-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="contribute-field">
+                <label for="contribute-email">Email address</label>
+                <input id="contribute-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="contribute-field">
+                <label for="contribute-github">GitHub profile <span>(optional)</span></label>
+                <input id="contribute-github" name="github" type="url" autocomplete="url" placeholder="https://github.com/">
+              </div>
+              <div class="contribute-field">
+                <label for="contribute-portfolio">Portfolio or personal website <span>(optional)</span></label>
+                <input id="contribute-portfolio" name="portfolio" type="url" autocomplete="url" placeholder="https://">
+              </div>
+            </div>
+
+            <fieldset class="contribute-interests">
+              <legend>Areas of interest</legend>
+              <div class="contribute-interest-grid">
+                <label><input type="checkbox" name="areas" value="artificial-intelligence"> Artificial intelligence and local model inference</label>
+                <label><input type="checkbox" name="areas" value="macos"> macOS application development</label>
+                <label><input type="checkbox" name="areas" value="swift"> Swift and SwiftUI development</label>
+                <label><input type="checkbox" name="areas" value="automation"> Computer automation</label>
+                <label><input type="checkbox" name="areas" value="computer-vision"> Computer vision</label>
+                <label><input type="checkbox" name="areas" value="speech-recognition"> Speech recognition</label>
+                <label><input type="checkbox" name="areas" value="website"> Website development</label>
+                <label><input type="checkbox" name="areas" value="design"> UI and UX design</label>
+                <label><input type="checkbox" name="areas" value="performance"> Performance optimization</label>
+                <label><input type="checkbox" name="areas" value="testing"> Software testing and quality assurance</label>
+                <label><input type="checkbox" name="areas" value="documentation"> Technical documentation</label>
+              </div>
+            </fieldset>
+
+            <div class="contribute-field">
+              <label for="contribute-skills">Programming languages and technical skills</label>
+              <textarea id="contribute-skills" name="skills" rows="3"></textarea>
+            </div>
+            <div class="contribute-field">
+              <label for="contribute-experience">Previous projects or relevant experience</label>
+              <textarea id="contribute-experience" name="experience" rows="4"></textarea>
+            </div>
+            <div class="contribute-field">
+              <label for="contribute-motivation">Why do you want to contribute to Dark AI?</label>
+              <textarea id="contribute-motivation" name="motivation" rows="4"></textarea>
+            </div>
+            <div class="contribute-field">
+              <label for="contribute-availability">Estimated weekly availability</label>
+              <select id="contribute-availability" name="availability">
+                <option value="">Select an estimate</option>
+                <option>Under 2 hours</option>
+                <option>2–5 hours</option>
+                <option>6–10 hours</option>
+                <option>11–20 hours</option>
+                <option>More than 20 hours</option>
+                <option>Prefer to discuss</option>
+              </select>
+            </div>
+            <button class="contribute-submit" type="submit" disabled aria-describedby="contribute-intake-note">Submit application</button>
+          </form>
+        </section>
+      </article>
+
+      <article class="page company-page" id="company" hidden>
+        <header>
+          <h1>Building a more natural way to use computers.</h1>
+        </header>
+
+        <section aria-labelledby="about-dark-ai-heading">
+          <h2 id="about-dark-ai-heading">About Dark AI</h2>
+          <p>Dark AI is a macOS project exploring how natural language, on-device artificial intelligence, and computer automation can make everyday computer tasks easier to express and carry out. It was created to make the distance between what someone wants to do and the steps needed to do it feel more natural.</p>
+          <p>Where supported, AI inference runs locally on the Mac. Dark AI is focused on helping people control supported applications while keeping the person in charge of their computer and decisions.</p>
+        </section>
+
+        <section aria-labelledby="our-mission-heading">
+          <h2 id="our-mission-heading">Our mission</h2>
+          <ul class="company-mission-grid">
+            <li>Make computer interaction more natural.</li>
+            <li>Reduce repetitive manual tasks.</li>
+            <li>Make local AI more accessible.</li>
+            <li>Reduce dependence on external AI infrastructure.</li>
+            <li>Build a more personalized computer experience.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="founder-heading">
+          <h2 id="founder-heading">Founder &amp; Developer</h2>
+          <div class="founder-profile">
+            <span class="founder-mark" aria-hidden="true">E</span>
+            <div>
+              <h3>Evan</h3>
+              <p>Founder &amp; Developer of Dark AI</p>
+              <a href="https://www.instagram.com/only1.evan/" target="_blank" rel="noopener noreferrer">@only1.evan on Instagram</a>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="company-contact-heading">
+          <h2 id="company-contact-heading">Contact</h2>
+          <p>For public inquiries, contact Dark AI through <a href="https://www.instagram.com/only1.evan/" target="_blank" rel="noopener noreferrer">@only1.evan on Instagram</a>. No business email address or office address is listed in the project.</p>
+        </section>
       </article>
     </main>
     <audio id="article-narration" src="./assets/meet-dark-ai-narration.mp3" preload="metadata"></audio>
