@@ -21,7 +21,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#credits">Credits</a>
         <a href="#promotions">Promotions &amp; Rewards</a>
-        <a href="#contribute">Contribute</a>
+        <a href="#careers">Careers</a>
         <a href="#company">Company</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -595,17 +595,16 @@
         <p>Credits give each plan a daily usage allowance. A short command uses less of it than a long sequence of actions. AI inference runs locally, so the credit amount measures task work and doesn’t represent an external AI bill. <a href="#pricing">Compare plan limits →</a></p>
       </article>
 
-      <article class="page contribute-page" id="contribute" hidden>
+      <article class="page careers-page" id="careers" hidden>
         <header>
-          <h1>Help build the future of Dark AI.</h1>
-          <p>Join us in developing a new way for people to interact with their computers.</p>
+          <h1>Join Dark AI.</h1>
+          <p>Help shape the future of computer interaction. Explore opportunities to work with Dark AI and build the next generation of local AI technology.</p>
         </header>
-        <p>Dark AI welcomes developers and others interested in contributing across engineering, design, testing, and documentation.</p>
-        <p>These are contribution opportunities, not job listings. Compensation has not been established.</p>
+        <p>This page is for expressions of interest and does not list confirmed openings.</p>
 
-        <section aria-labelledby="contribution-areas-heading">
-          <h2 id="contribution-areas-heading">Ways to contribute</h2>
-          <ul class="contribution-grid">
+        <section aria-labelledby="career-areas-heading">
+          <h2 id="career-areas-heading">Areas of work</h2>
+          <ul class="career-areas-grid">
             <li>Artificial intelligence and local model inference</li>
             <li>macOS application development</li>
             <li>Swift and SwiftUI development</li>
@@ -620,81 +619,86 @@
           </ul>
         </section>
 
-        <section aria-labelledby="become-contributor-heading">
-          <h2 id="become-contributor-heading">Become a contributor</h2>
-          <p>Share a little about your interests and experience.</p>
-          <p class="contribute-intake-note" id="contribute-intake-note">
-            Interested in contributing to Dark AI? Submit your application using the form below. We'll review your application and contact you if there's a suitable opportunity.
+        <section aria-labelledby="job-application-heading">
+          <h2 id="job-application-heading">Job application</h2>
+          <p>Tell us about the work you’re interested in and the experience you’d bring.</p>
+          <p class="career-intake-note" id="career-intake-note">
+            Submit an application to express your interest in working with Dark AI. We’ll review it and get in touch if there may be a fit. An application does not guarantee a position.
             <br><br>
             You can also reach out directly on Instagram at <a href="https://www.instagram.com/only1.evan/" target="_blank" rel="noopener noreferrer">@only1.evan</a>.
           </p>
-          <form class="contribute-form" action="https://formspree.io/f/maejzeva" method="POST" aria-describedby="contribute-intake-note contribute-form-status">
-            <input type="hidden" name="subject" value="Dark AI — New Contributor Application">
-            <div class="contribute-form-grid">
-              <div class="contribute-field">
-                <label for="contribute-name">Full name</label>
-                <input id="contribute-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+          <form class="career-form" action="https://formspree.io/f/maejzeva" method="POST" aria-describedby="career-intake-note career-form-status">
+            <input type="hidden" name="subject" value="Dark AI — New Job Application">
+            <div class="career-form-grid">
+              <div class="career-field">
+                <label for="career-name">Full name</label>
+                <input id="career-name" name="name" type="text" maxlength="80" autocomplete="name" required>
               </div>
-              <div class="contribute-field">
-                <label for="contribute-email">Email address</label>
-                <input id="contribute-email" name="email" type="email" autocomplete="email" required>
+              <div class="career-field">
+                <label for="career-email">Email address</label>
+                <input id="career-email" name="email" type="email" autocomplete="email" required>
               </div>
-              <div class="contribute-field">
-                <label for="contribute-github">GitHub profile <span>(optional)</span></label>
-                <input id="contribute-github" name="github" type="url" autocomplete="url" placeholder="https://github.com/">
+              <div class="career-field">
+                <label for="career-github">GitHub profile <span>(optional)</span></label>
+                <input id="career-github" name="github" type="url" autocomplete="url" placeholder="https://github.com/">
               </div>
-              <div class="contribute-field">
-                <label for="contribute-portfolio">Portfolio or personal website <span>(optional)</span></label>
-                <input id="contribute-portfolio" name="portfolio" type="url" autocomplete="url" placeholder="https://">
+              <div class="career-field">
+                <label for="career-portfolio">Portfolio or personal website <span>(optional)</span></label>
+                <input id="career-portfolio" name="portfolio" type="url" autocomplete="url" placeholder="https://">
+              </div>
+
+              <div class="career-field">
+                <label for="career-position">Preferred position</label>
+                <select id="career-position" name="preferred_position" required>
+                  <option value="">Select a position</option>
+                  <option>Artificial intelligence and local model inference</option>
+                  <option>macOS application development</option>
+                  <option>Swift and SwiftUI development</option>
+                  <option>Computer automation</option>
+                  <option>Computer vision</option>
+                  <option>Speech recognition</option>
+                  <option>Website development</option>
+                  <option>UI and UX design</option>
+                  <option>Performance optimization</option>
+                  <option>Software testing and quality assurance</option>
+                  <option>Technical documentation</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="career-field">
+                <label for="career-hourly-pay">Expected hourly pay <span>(optional)</span></label>
+                <input id="career-hourly-pay" name="expected_hourly_pay" type="text" placeholder="Enter an amount or “negotiable”">
+              </div>
+              <div class="career-field">
+                <label for="career-availability">Weekly availability</label>
+                <select id="career-availability" name="weekly_availability" required>
+                  <option value="">Select your availability</option>
+                  <option>Under 5 hours</option>
+                  <option>5–10 hours</option>
+                  <option>11–20 hours</option>
+                  <option>More than 20 hours</option>
+                  <option>Prefer to discuss</option>
+                </select>
               </div>
             </div>
 
-            <fieldset class="contribute-interests">
-              <legend>Areas of interest</legend>
-              <div class="contribute-interest-grid">
-                <label><input type="checkbox" name="areas" value="artificial-intelligence"> Artificial intelligence and local model inference</label>
-                <label><input type="checkbox" name="areas" value="macos"> macOS application development</label>
-                <label><input type="checkbox" name="areas" value="swift"> Swift and SwiftUI development</label>
-                <label><input type="checkbox" name="areas" value="automation"> Computer automation</label>
-                <label><input type="checkbox" name="areas" value="computer-vision"> Computer vision</label>
-                <label><input type="checkbox" name="areas" value="speech-recognition"> Speech recognition</label>
-                <label><input type="checkbox" name="areas" value="website"> Website development</label>
-                <label><input type="checkbox" name="areas" value="design"> UI and UX design</label>
-                <label><input type="checkbox" name="areas" value="performance"> Performance optimization</label>
-                <label><input type="checkbox" name="areas" value="testing"> Software testing and quality assurance</label>
-                <label><input type="checkbox" name="areas" value="documentation"> Technical documentation</label>
-              </div>
-            </fieldset>
-
-            <div class="contribute-field">
-              <label for="contribute-skills">Programming languages and technical skills</label>
-              <textarea id="contribute-skills" name="skills" rows="3"></textarea>
+            <div class="career-field">
+              <label for="career-skills">Relevant skills</label>
+              <textarea id="career-skills" name="skills" rows="3"></textarea>
             </div>
-            <div class="contribute-field">
-              <label for="contribute-experience">Previous projects or relevant experience</label>
-              <textarea id="contribute-experience" name="experience" rows="4"></textarea>
+            <div class="career-field">
+              <label for="career-experience">Previous projects or relevant work experience</label>
+              <textarea id="career-experience" name="experience" rows="4"></textarea>
             </div>
-            <div class="contribute-field">
-              <label for="contribute-motivation">Why do you want to contribute to Dark AI?</label>
-              <textarea id="contribute-motivation" name="motivation" rows="4"></textarea>
+            <div class="career-field">
+              <label for="career-motivation">Why are you interested in working with Dark AI?</label>
+              <textarea id="career-motivation" name="motivation" rows="4"></textarea>
             </div>
-            <div class="contribute-field">
-              <label for="contribute-availability">Estimated weekly availability</label>
-              <select id="contribute-availability" name="availability">
-                <option value="">Select an estimate</option>
-                <option>Under 2 hours</option>
-                <option>2–5 hours</option>
-                <option>6–10 hours</option>
-                <option>11–20 hours</option>
-                <option>More than 20 hours</option>
-                <option>Prefer to discuss</option>
-              </select>
-            </div>
-            <button class="contribute-submit" type="submit" aria-describedby="contribute-intake-note contribute-form-status">
-              <span data-contribute-submit-label>Submit application</span>
-              <span class="contribute-submit-spinner" data-contribute-spinner aria-hidden="true" hidden></span>
+            <button class="career-submit" type="submit" aria-describedby="career-intake-note career-form-status">
+              <span data-career-submit-label>Submit job application</span>
+              <span class="career-submit-spinner" data-career-spinner aria-hidden="true" hidden></span>
             </button>
-            <p class="contribute-form-status" id="contribute-form-status" role="status" aria-live="polite" hidden></p>
+            <p class="career-form-status" id="career-form-status" role="status" aria-live="polite" hidden></p>
           </form>
         </section>
       </article>
