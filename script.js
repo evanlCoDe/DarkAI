@@ -207,10 +207,10 @@ if (memoryPlan && memoryUsage) updateMemoryDemo();
 const publicPromotions = [];
 
 function publicPromotionStatus(promotion, now = new Date()) {
-  if (promotion.publicationStatus !== "published") return "Coming soon";
+  if (promotion.publicationStatus !== "published") return "Not announced";
   const start = promotion.startDate ? new Date(promotion.startDate) : null;
   const end = promotion.endDate ? new Date(promotion.endDate) : null;
-  if (start && now < start) return "Coming soon";
+  if (start && now < start) return "Scheduled";
   if (end && now > end) return "Expired";
   return "Available now";
 }
@@ -252,11 +252,9 @@ function addDays(date, days) {
 function usHolidayCalendar(year) {
   const easter = easterSunday(year);
   const thanksgiving = nthWeekday(year, 10, 4, 4);
-  const actualCurrentYear = new Date().getFullYear();
   const potential = (amount) => [`Potential annual reward · ${amount} credits`, "potential", amount];
-  const confirmed = (amount) => [`${amount} credits · Confirmed annual reward`, "credit", amount];
   return [
-    ["New Year's Day", new Date(year, 0, 1), year === actualCurrentYear ? confirmed(500) : potential(150)],
+    ["New Year's Day", new Date(year, 0, 1), potential(150)],
     ["Martin Luther King Jr. Day", nthWeekday(year, 0, 1, 3), potential(50)],
     ["Valentine's Day", new Date(year, 1, 14), potential(50)],
     ["Presidents' Day", nthWeekday(year, 1, 1, 3), potential(50)],
@@ -271,7 +269,7 @@ function usHolidayCalendar(year) {
     ["Black Friday", addDays(thanksgiving, 1), potential(50)],
     ["Cyber Monday", addDays(thanksgiving, 4), potential(50)],
     ["Christmas Eve", new Date(year, 11, 24), potential(50)],
-    ["Christmas Day", new Date(year, 11, 25), year === actualCurrentYear ? confirmed(250) : potential(150)],
+    ["Christmas Day", new Date(year, 11, 25), potential(150)],
     ["New Year's Eve", new Date(year, 11, 31), potential(50)]
   ];
 }
@@ -281,7 +279,7 @@ function renderPromotions() {
   if (!list) return;
   if (publicPromotions.length === 0) {
     list.className = "promo-empty";
-    list.textContent = "No promotions are currently available. Check back for upcoming seasonal offers and rewards.";
+    list.textContent = "No promotions are active at this time.";
   }
 }
 
@@ -331,33 +329,53 @@ if (holidayYear) {
     }
   }
 
+  function centerYearOption(year) {
+    if (holidayYear.closest("article")?.hidden) return;
+    const item = [...holidayYear.querySelectorAll(".year-option")]
+      .find(option => Number(option.dataset.year) === year);
+    if (!item) return;
+    holidayYear.scrollTo({
+      top: item.offsetTop + item.offsetHeight / 2 - holidayYear.clientHeight / 2,
+      behavior: "smooth"
+    });
+  }
+
   function selectYear(year, scrollToItem) {
+    if (year < minYear || year > maxYear) {
+      const previousMinYear = minYear;
+      const previousHeight = holidayYear.scrollHeight;
+      while (year < minYear) minYear -= 20;
+      while (year > maxYear) maxYear += 20;
+      renderYearItems();
+      if (year < previousMinYear) holidayYear.scrollTop += holidayYear.scrollHeight - previousHeight;
+    }
     selectedYear = year;
     holidayYear.querySelectorAll(".year-option").forEach(item => {
       item.classList.toggle("selected", Number(item.dataset.year) === year);
       item.setAttribute("aria-selected", Number(item.dataset.year) === year ? "true" : "false");
     });
     renderHolidayCalendar(year);
-    if (scrollToItem) {
-      const item = [...holidayYear.querySelectorAll(".year-option")]
-        .find(option => Number(option.dataset.year) === year);
-      item?.scrollIntoView({ block: "center", behavior: "smooth" });
-    }
+    if (scrollToItem) centerYearOption(year);
   }
 
   let scrollTimer;
   function handleYearScroll() {
     window.clearTimeout(scrollTimer);
     scrollTimer = window.setTimeout(() => {
-      const offset = Math.round((holidayYear.scrollTop + 22) / itemHeight);
-      const year = minYear + Math.max(0, Math.min(maxYear - minYear, offset));
-      selectYear(year, false);
+      if (holidayYear.closest("article")?.hidden) return;
+      const pickerCenter = holidayYear.getBoundingClientRect().top + holidayYear.clientHeight / 2;
+      const closestOption = [...holidayYear.querySelectorAll(".year-option")]
+        .reduce((closest, option) => {
+          const distance = Math.abs(option.getBoundingClientRect().top + option.offsetHeight / 2 - pickerCenter);
+          return !closest || distance < closest.distance ? { option, distance } : closest;
+        }, null);
+      if (closestOption) selectYear(Number(closestOption.option.dataset.year), false);
 
       if (holidayYear.scrollTop < itemHeight * 5) {
-        const oldTop = holidayYear.scrollTop;
+        const oldHeight = holidayYear.scrollHeight;
         minYear -= 20;
         renderYearItems();
-        holidayYear.scrollTop = oldTop + itemHeight * 20;
+        holidayYear.scrollTop += holidayYear.scrollHeight - oldHeight;
       } else if (holidayYear.scrollHeight - holidayYear.scrollTop - holidayYear.clientHeight < itemHeight * 5) {
         maxYear += 20;
         renderYearItems();
@@ -368,7 +386,8 @@ if (holidayYear) {
   renderYearItems();
   renderHolidayCalendar(currentYear);
   renderPromotions();
-  requestAnimationFrame(() => selectYear(currentYear, true));
+  requestAnimationFrame(() => centerYearOption(selectedYear));
+  window.addEventListener("hashchange", () => requestAnimationFrame(() => centerYearOption(selectedYear)));
   holidayYear.addEventListener("scroll", handleYearScroll, { passive: true });
   holidayYear.addEventListener("keydown", event => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -417,6 +436,9 @@ function isHomeVisible() {
 }
 
 function setNarrationMiniVisible(visible) {
+  if (!visible && narrationMini.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
   narrationMini.classList.toggle("is-visible", visible);
   narrationMini.setAttribute("aria-hidden", String(!visible));
   narrationMini.inert = !visible;
