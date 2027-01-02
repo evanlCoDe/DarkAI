@@ -317,3 +317,20 @@ if (holidayYear) {
   renderHolidayCalendar(nowYear);
   renderPromotions();
 }
+
+document.querySelectorAll(".faq-page .faq-list details").forEach(detail => {
+  const summary = detail.querySelector("summary");
+  summary?.addEventListener("click", event => {
+    event.preventDefault();
+    if (detail.open) {
+      detail.classList.add("faq-closing");
+      window.setTimeout(() => {
+        detail.open = false;
+        detail.classList.remove("faq-closing");
+      }, 260);
+    } else {
+      detail.classList.remove("faq-closing");
+      detail.open = true;
+    }
+  });
+});

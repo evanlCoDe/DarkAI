@@ -21,6 +21,7 @@
         <a href="#credits">Credits</a>
         <a href="#memory">Memory Pool</a>
         <a href="#promotions">Promotions &amp; Rewards</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
         <button class="try-button" type="button" data-download>Download <span aria-hidden="true">↗</span></button>
@@ -275,13 +276,13 @@
               <span class="promo-icon" aria-hidden="true">↑</span>
               <h3>Limited-time subscription upgrades</h3>
               <p>Potential upgrades include moving from Standard to Plus or Pro, Plus to Pro, or Pro to Max for a defined period. Eligible starting plans, target tiers, duration, deadlines, and benefits must be confirmed before publication. A complimentary upgrade must not automatically become a paid subscription.</p>
-              <p class="promo-status-note">No complimentary subscription upgrade is currently published or implemented.</p>
+
             </section>
             <section class="promo-category">
               <span class="promo-icon" aria-hidden="true">%</span>
               <h3>Exclusive subscription discounts</h3>
               <p>Future offers could include percentage discounts, first-month discounts, annual or multi-period discounts, and existing-subscriber upgrades. Any published offer must show the original price, discounted price, eligibility, expiration, and normal renewal price.</p>
-              <p class="promo-status-note">No active subscription discount is currently published or connected to checkout.</p>
+
             </section>
             <section class="promo-category">
               <span class="promo-icon" aria-hidden="true">★</span>
@@ -351,18 +352,72 @@
           </div>
         </section>
 
-        <section class="promo-section promo-faq">
-          <h2>Frequently asked questions</h2>
+      </article>
+      <article class="page faq-page" id="faq" hidden>
+        <header>
+          <h1>Frequently asked questions</h1>
+        </header>
+
+        <section class="faq-category">
+          <h2>General</h2>
+          <div class="faq-list">
+            <details><summary>What is Dark AI?</summary><p>Dark AI is a macOS application that interprets natural-language instructions and can interact with supported applications and interface controls. You remain in control of your computer and workflow.</p></details>
+            <details><summary>Does Dark AI require an external AI API key?</summary><p>No. The app is designed around on-device inference and does not require an external AI API key.</p></details>
+            <details><summary>Does Dark AI work with every application?</summary><p>Dark AI works with supported macOS applications and controls. Compatibility and successful execution can vary with app layouts, permissions, and screen content.</p></details>
+          </div>
+        </section>
+
+        <section class="faq-category">
+          <h2>Technology</h2>
+          <div class="faq-list">
+            <details><summary>Which AI model does Dark AI use?</summary><p>Dark AI uses the Qwen3-VL 4B multimodal vision-language model through the local Apple MLX framework.</p></details>
+            <details><summary>Where does on-device inference happen?</summary><p>Supported text and visual inference runs on the Mac. Websites, online searches, and other connected services can still require network access.</p></details>
+            <details><summary>What permissions does Dark AI need?</summary><p>Features may require Accessibility or Finder control, and supported voice features require microphone and speech permission. Screen-aware controls require the relevant macOS permissions to be granted.</p></details>
+          </div>
+        </section>
+
+        <section class="faq-category">
+          <h2>Subscriptions &amp; Billing</h2>
+          <div class="faq-list">
+            <details><summary>Is Dark AI free?</summary><p>Standard is free and includes 100 daily credits, an 800-credit standard capacity, 100 MB of Memory Pool storage, and core features.</p></details>
+            <details><summary>What plan options are available?</summary><p>The catalog includes Standard, Plus, Pro, and Max. Plus, Pro, and Max paid plans are currently previews and are not available for purchase or activation.</p></details>
+            <details><summary>Does annual billing have a discount?</summary><p>The configured annual option provides a 20% discount on twelve monthly payments. Paid checkout is not currently operational.</p></details>
+            <details><summary>Can a complimentary upgrade become a paid subscription automatically?</summary><p>No. The application does not implement temporary subscription upgrades or automatic conversion to paid subscriptions.</p></details>
+            <details><summary>What happens when a temporary upgrade expires?</summary><p>No temporary upgrade behavior is implemented yet, so no expiration behavior or paid conversion can be promised.</p></details>
+          </div>
+        </section>
+
+        <section class="faq-category">
+          <h2>Credits</h2>
+          <div class="faq-list">
+            <details><summary>How do Dark AI credits work?</summary><p>Credits are used for successful work Dark AI completes. A task reserves an estimate, unused reservations are released, failed tasks are not charged, and regular credits are used before bonus credits.</p></details>
+            <details><summary>How often does my balance refill?</summary><p>Standard refills up to 100 credits at 5:00 PM in the Mac’s local time zone, up to the 800-credit standard capacity. Missed refills are processed when the app next runs.</p></details>
+            <details><summary>Can promotional credits exceed my daily refill cap?</summary><p>Yes. Holiday and redemption rewards are bonus credits stored separately from the regular standard-credit capacity. Daily refills stop at the plan’s standard capacity, while bonus credits remain above it.</p></details>
+            <details><summary>What was the one-time welcome allowance?</summary><p>Eligible first installations receive a one-time welcome allowance of 500 credits. It is granted once per installation, not every time a profile is recreated.</p></details>
+          </div>
+        </section>
+
+        <section class="faq-category">
+          <h2>Memory Pool</h2>
+          <div class="faq-list">
+            <details><summary>What is the Memory Pool?</summary><p>The Memory Pool is persistent, structured local memory used to keep relevant profile and preference information available across supported interactions.</p></details>
+            <details><summary>How much Memory Pool storage does each plan include?</summary><p>Standard includes 100 MB, Plus 500 MB, Pro 1 GB, and Max 2 GB. Paid plans remain previews in the current application.</p></details>
+            <details><summary>Where are memories stored?</summary><p>Memories are stored in a SQLite database isolated per local profile. Memory values use AES-GCM encryption with app or Keychain-backed key handling on supported builds.</p></details>
+            <details><summary>Can I delete individual memories or all memories?</summary><p>Yes. Memory management allows reviewing and editing saved records, deleting individual records, protecting records, exporting or importing data, and deleting all memories for a profile after confirmation.</p></details>
+            <details><summary>What happens when the Memory Pool is full?</summary><p>Ordinary computer-control tasks can continue. New persistent writes may fail when capacity cannot fit safely. Manual optimization or deletion can recover storage, and automatic cleanup can run when enabled at 85% usage.</p></details>
+          </div>
+        </section>
+
+        <section class="faq-category">
+          <h2>Promotions &amp; Rewards</h2>
           <div class="faq-list">
             <details><summary>How do I receive promotional credits?</summary><p>Eligible credit promotions must provide a valid code through an authorized channel. Enter it in Redeem Codes in the Dark AI app.</p></details>
             <details><summary>How do I claim my birthday reward?</summary><p>Add a valid month and day to your local Account profile. The app grants 1,000 bonus credits once on that date in each calendar year.</p></details>
             <details><summary>Can Standard users receive complimentary subscription upgrades?</summary><p>The application does not currently implement temporary upgrades or active complimentary upgrade promotions. Standard remains the active public plan.</p></details>
-            <details><summary>What happens when a temporary upgrade expires?</summary><p>No temporary upgrade behavior is implemented yet, so no expiration behavior or paid conversion can be promised.</p></details>
-            <details><summary>Will a complimentary upgrade automatically charge me afterward?</summary><p>There is no implementation that converts a complimentary upgrade into a paid subscription. No payment backend is connected.</p></details>
-            <details><summary>Can promotional credits exceed my daily refill cap?</summary><p>Yes. Holiday and redemption rewards are bonus credits stored separately from the regular 800-credit Standard capacity. Daily refills stop at the plan’s standard capacity, while bonus credits remain above it.</p></details>
-            <details><summary>Can I redeem the same promotion more than once?</summary><p>The implemented redemption ledger records a code digest and marks its request as credited once. Reusing a credited code is reported as already redeemed.</p></details>
+            <details><summary>Will a complimentary upgrade automatically charge me afterward?</summary><p>No. There is no implementation that converts a complimentary upgrade into a paid subscription, and no payment backend is connected.</p></details>
+            <details><summary>Can I redeem the same promotion more than once?</summary><p>The implemented redemption ledger marks a code digest as credited once. Reusing a credited code is reported as already redeemed.</p></details>
             <details><summary>Can I combine multiple promotions?</summary><p>The public app does not publish an established stacking policy. Only confirmed promotion terms should define whether rewards can be combined.</p></details>
-            <details><summary>Where can I obtain promotional redemption codes?</summary><p>Only from an authorized Dark AI distribution channel. The website does not reveal or generate promotional codes.</p></details>
+            <details><summary>Where can I obtain promotional redemption codes?</summary><p>Only from an authorized Dark AI distribution channel. This website does not reveal or generate promotional codes.</p></details>
             <details><summary>What happens if my promotional code expires?</summary><p>An eligible code may fail validation or become unavailable. The app reports invalid or unavailable codes according to the redemption service response.</p></details>
           </div>
         </section>

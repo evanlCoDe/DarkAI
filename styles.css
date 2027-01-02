@@ -421,6 +421,61 @@ article:not([hidden]) { animation: enter .32s ease-out; }
 .faq-list summary::after { content: "+"; float: right; color: var(--muted); }
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list details p { margin: 0 0 18px; color: #bbb; }
+.faq-page { width: min(980px, 92%); }
+.faq-page header { margin-bottom: 48px; }
+.faq-category { margin-top: 58px; }
+.faq-category h2 { margin: 0 0 12px; color: white; font-size: 23px; }
+.faq-category .faq-list details {
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.faq-category .faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-category .faq-list summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 58px;
+  padding: 18px 38px 18px 0;
+  color: white;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-category .faq-list summary::-webkit-details-marker { display: none; }
+.faq-category .faq-list summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  color: var(--muted);
+  transition: transform .24s ease, color .24s ease;
+}
+.faq-category .faq-list details[open] summary::after {
+  content: "−";
+  color: white;
+  transform: rotate(180deg);
+}
+.faq-category .faq-list details p {
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #bbb;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: max-height .32s ease, margin .32s ease, opacity .24s ease, transform .24s ease;
+}
+.faq-category .faq-list details[open] p {
+  max-height: 220px;
+  margin: 0 38px 20px 0;
+  opacity: 1;
+  transform: translateY(0);
+}
+.faq-category .faq-list details.faq-closing p {
+  max-height: 0;
+  margin: 0 38px 0 0;
+  opacity: 0;
+  transform: translateY(-4px);
+}
 .sim { margin: 32px auto 12px; font-variant-numeric: tabular-nums; }
 .sim div, .sim label { display: flex; justify-content: space-between; margin-top: 14px; }
 .sim output { color: white; }
@@ -447,6 +502,7 @@ article:not([hidden]) { animation: enter .32s ease-out; }
   .memory-metrics div:nth-last-child(-n+2) { grid-column: span 1; }
 }
 @media (max-width: 540px) {
+  .faq-page { width: calc(100% - 40px); }
   .memory-page { width: calc(100% - 40px); }
   .memory-page header p { font-size: 16px; }
   .memory-lifecycle { grid-template-columns: repeat(2, 1fr); }
