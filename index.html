@@ -32,9 +32,29 @@
       <article id="home">
         <section class="hero" aria-labelledby="page-title">
           <div class="hero-heading">
-            <h1 id="page-title">Introducing Dark AI</h1>
+            <h1 id="page-title">Meet Dark AI</h1>
             <p class="dek">Your words. Your computer. In action.</p>
           </div>
+        </section>
+
+        <section class="narration-inline" id="article-audio" aria-label="Article narration">
+          <div class="narration-controls">
+            <button class="audio-icon-button audio-play" type="button" data-narration-play aria-label="Play article narration">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+            </button>
+            <span class="audio-inline-readout" data-narration-inline-readout>Listen to article <span data-narration-duration>—:——</span></span>
+            <span class="audio-divider" aria-hidden="true"></span>
+            <button class="audio-icon-button" type="button" data-narration-skip="-10" aria-label="Skip backward 10 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v14L3 12zm10 0v14l-8-7z"/><text x="12" y="15.3">10</text></svg>
+            </button>
+            <button class="audio-icon-button" type="button" data-narration-skip="10" aria-label="Skip forward 10 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5v14l8-7zM3 5v14l8-7z"/><text x="11.5" y="15.3">10</text></svg>
+            </button>
+            <button class="audio-speed" type="button" data-narration-speed aria-label="Playback speed 1 times">1×</button>
+          </div>
+          <input class="audio-progress" type="range" min="0" max="1000" value="0" step="1" data-narration-progress aria-label="Seek article narration">
+          <p class="audio-error" data-narration-error role="status" hidden></p>
         </section>
 
         <nav class="table-of-contents" aria-label="On this page">
@@ -578,6 +598,31 @@
         <p>Credits give each plan a daily usage allowance. A short command uses less of it than a long sequence of actions. AI inference runs locally, so the credit amount measures task work and doesn’t represent an external AI bill. <a href="#pricing">Compare plan limits →</a></p>
       </article>
     </main>
+    <audio id="article-narration" src="./assets/meet-dark-ai-narration.mp3" preload="metadata"></audio>
+    <aside class="narration-mini" data-narration-mini aria-label="Article audio player" aria-hidden="true" inert>
+      <div class="narration-mini-top">
+        <strong>Meet Dark AI</strong>
+        <span data-narration-mini-time>0:00 / —:——</span>
+        <button class="audio-mini-close" type="button" data-narration-close aria-label="Close player and pause narration">×</button>
+      </div>
+      <input class="audio-progress mini-progress" type="range" min="0" max="1000" value="0" step="1" data-narration-progress aria-label="Seek article narration">
+      <div class="narration-mini-bottom">
+        <button class="audio-icon-button" type="button" data-narration-skip="-10" aria-label="Skip backward 10 seconds">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v14L3 12zm10 0v14l-8-7z"/><text x="12" y="15.3">10</text></svg>
+        </button>
+        <button class="audio-icon-button audio-play" type="button" data-narration-play aria-label="Play article narration">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+        </button>
+        <button class="audio-icon-button" type="button" data-narration-skip="10" aria-label="Skip forward 10 seconds">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5v14l8-7zM3 5v14l8-7z"/><text x="11.5" y="15.3">10</text></svg>
+        </button>
+        <button class="audio-speed" type="button" data-narration-speed aria-label="Playback speed 1 times">1×</button>
+        <button class="audio-icon-button audio-return" type="button" data-narration-return aria-label="Return to article audio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 4 13h5v6h6v-6h5z"/></svg>
+        </button>
+      </div>
+    </aside>
     <dialog class="download-modal" aria-labelledby="download-modal-title" aria-describedby="download-modal-description">
       <button class="download-modal__close" type="button" aria-label="Close dialog" data-modal-close>
         <span aria-hidden="true">×</span>

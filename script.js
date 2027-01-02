@@ -394,3 +394,135 @@ document.querySelectorAll(".faq-page .faq-list details").forEach(detail => {
     }
   });
 });
+
+const narration = document.querySelector("#article-narration");
+const inlineNarration = document.querySelector("#article-audio");
+const narrationMini = document.querySelector("[data-narration-mini]");
+const narrationError = document.querySelector("[data-narration-error]");
+const narrationSpeeds = [1, 1.5, 2, 0.5];
+let narrationStarted = false;
+let narrationDismissed = false;
+let inlineNarrationVisible = true;
+
+function formatAudioTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "—:——";
+  const wholeSeconds = Math.floor(seconds);
+  return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, "0")}`;
+}
+
+function isHomeVisible() {
+  return document.querySelector("main > article:not([hidden])")?.id === "home";
+}
+
+function setNarrationMiniVisible(visible) {
+  narrationMini.classList.toggle("is-visible", visible);
+  narrationMini.setAttribute("aria-hidden", String(!visible));
+  narrationMini.inert = !visible;
+}
+
+function syncNarrationControls() {
+  const duration = narration.duration;
+  const currentTime = narration.currentTime || 0;
+  const percent = Number.isFinite(duration) && duration > 0 ? currentTime / duration * 100 : 0;
+  const playing = !narration.paused && !narration.ended;
+  document.querySelectorAll("[data-narration-play]").forEach(button => {
+    button.classList.toggle("is-playing", playing);
+    button.setAttribute("aria-label", playing ? "Pause article narration" : "Play article narration");
+  });
+  document.querySelectorAll("[data-narration-progress]").forEach(progress => {
+    progress.value = String(Math.round(percent * 10));
+    progress.style.setProperty("--progress", `${percent}%`);
+    progress.setAttribute("aria-valuetext", `${formatAudioTime(currentTime)} of ${formatAudioTime(duration)}`);
+  });
+  document.querySelectorAll("[data-narration-duration]").forEach(label => {
+    label.textContent = formatAudioTime(duration);
+  });
+  document.querySelector("[data-narration-inline-readout]").textContent = narrationStarted
+    ? `${formatAudioTime(currentTime)} / ${formatAudioTime(duration)}`
+    : `Listen to article · ${formatAudioTime(duration)}`;
+  document.querySelector("[data-narration-mini-time]").textContent =
+    `${formatAudioTime(currentTime)} / ${formatAudioTime(duration)}`;
+  document.querySelectorAll("[data-narration-speed]").forEach(button => {
+    const speed = narration.playbackRate || 1;
+    button.textContent = `${speed}×`;
+    button.setAttribute("aria-label", `Playback speed ${speed} times`);
+  });
+}
+
+async function playNarration() {
+  narrationStarted = true;
+  narrationDismissed = false;
+  narrationError.hidden = true;
+  if (narration.ended) narration.currentTime = 0;
+  try {
+    await narration.play();
+  } catch (error) {
+    narrationStarted = false;
+    narrationError.textContent = `Narration could not start: ${error.message}`;
+    narrationError.hidden = false;
+    syncNarrationControls();
+  }
+}
+
+document.querySelectorAll("[data-narration-play]").forEach(button => {
+  button.addEventListener("click", () => {
+    if (narration.paused || narration.ended) void playNarration();
+    else narration.pause();
+  });
+});
+document.querySelectorAll("[data-narration-skip]").forEach(button => {
+  button.addEventListener("click", () => {
+    if (!Number.isFinite(narration.duration)) return;
+    narration.currentTime = Math.max(0, Math.min(narration.duration, narration.currentTime + Number(button.dataset.narrationSkip)));
+  });
+});
+document.querySelectorAll("[data-narration-speed]").forEach(button => {
+  button.addEventListener("click", () => {
+    const currentIndex = narrationSpeeds.findIndex(speed => Math.abs(speed - narration.playbackRate) < 0.01);
+    narration.playbackRate = narrationSpeeds[(currentIndex + 1) % narrationSpeeds.length];
+    syncNarrationControls();
+  });
+});
+document.querySelectorAll("[data-narration-progress]").forEach(progress => {
+  progress.addEventListener("input", () => {
+    if (!Number.isFinite(narration.duration)) return;
+    narration.currentTime = narration.duration * Number(progress.value) / 1000;
+  });
+});
+document.querySelector("[data-narration-close]").addEventListener("click", () => {
+  narration.pause();
+  narrationDismissed = true;
+  setNarrationMiniVisible(false);
+  syncNarrationControls();
+});
+document.querySelector("[data-narration-return]").addEventListener("click", () => {
+  inlineNarration.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+["loadedmetadata", "durationchange", "timeupdate", "play", "pause", "ended", "ratechange", "seeking", "seeked"].forEach(eventName => {
+  narration.addEventListener(eventName, syncNarrationControls);
+});
+narration.addEventListener("error", () => {
+  narrationError.textContent = "The article narration could not be loaded. Please try again later.";
+  narrationError.hidden = false;
+});
+
+if ("IntersectionObserver" in window) {
+  const narrationObserver = new IntersectionObserver(entries => {
+    inlineNarrationVisible = entries[0].isIntersecting;
+    const showMini = narrationStarted && !narrationDismissed && !inlineNarrationVisible && isHomeVisible();
+    setNarrationMiniVisible(showMini);
+  }, { threshold: 0.05 });
+  narrationObserver.observe(inlineNarration);
+}
+
+function stopNarrationOffHome() {
+  if (isHomeVisible()) return;
+  narration.pause();
+  narrationStarted = false;
+  narrationDismissed = false;
+  setNarrationMiniVisible(false);
+  syncNarrationControls();
+}
+window.addEventListener("hashchange", stopNarrationOffHome);
+syncNarrationControls();
