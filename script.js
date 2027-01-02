@@ -252,24 +252,27 @@ function addDays(date, days) {
 function usHolidayCalendar(year) {
   const easter = easterSunday(year);
   const thanksgiving = nthWeekday(year, 10, 4, 4);
+  const actualCurrentYear = new Date().getFullYear();
+  const potential = (amount) => [`Potential annual reward · ${amount} credits`, "potential", amount];
+  const confirmed = (amount) => [`${amount} credits · Confirmed annual reward`, "credit", amount];
   return [
-    ["New Year's Day", new Date(year, 0, 1), "Confirmed 500-credit annual reward", "credit"],
-    ["Martin Luther King Jr. Day", nthWeekday(year, 0, 1, 3), "No promotion currently announced", "none"],
-    ["Valentine's Day", new Date(year, 1, 14), "No promotion currently announced", "none"],
-    ["Presidents' Day", nthWeekday(year, 1, 1, 3), "No promotion currently announced", "none"],
-    ["Easter", easter, "No promotion currently announced", "none"],
-    ["Memorial Day", lastWeekday(year, 4, 1), "No promotion currently announced", "none"],
-    ["Juneteenth", new Date(year, 5, 19), "No promotion currently announced", "none"],
-    ["Independence Day", new Date(year, 6, 4), "No promotion currently announced", "none"],
-    ["Labor Day", nthWeekday(year, 8, 1, 1), "No promotion currently announced", "none"],
-    ["Halloween", new Date(year, 9, 31), "No promotion currently announced", "none"],
-    ["Veterans Day", new Date(year, 10, 11), "No promotion currently announced", "none"],
-    ["Thanksgiving", thanksgiving, "No promotion currently announced", "none"],
-    ["Black Friday", addDays(thanksgiving, 1), "No promotion currently announced", "none"],
-    ["Cyber Monday", addDays(thanksgiving, 4), "No promotion currently announced", "none"],
-    ["Christmas Eve", new Date(year, 11, 24), "No promotion currently announced", "none"],
-    ["Christmas Day", new Date(year, 11, 25), "Confirmed 250-credit annual reward", "credit"],
-    ["New Year's Eve", new Date(year, 11, 31), "No promotion currently announced", "none"]
+    ["New Year's Day", new Date(year, 0, 1), year === actualCurrentYear ? confirmed(500) : potential(150)],
+    ["Martin Luther King Jr. Day", nthWeekday(year, 0, 1, 3), potential(50)],
+    ["Valentine's Day", new Date(year, 1, 14), potential(50)],
+    ["Presidents' Day", nthWeekday(year, 1, 1, 3), potential(50)],
+    ["Easter", easter, potential(50)],
+    ["Memorial Day", lastWeekday(year, 4, 1), potential(50)],
+    ["Juneteenth", new Date(year, 5, 19), potential(50)],
+    ["Independence Day", new Date(year, 6, 4), potential(100)],
+    ["Labor Day", nthWeekday(year, 8, 1, 1), potential(50)],
+    ["Halloween", new Date(year, 9, 31), potential(50)],
+    ["Veterans Day", new Date(year, 10, 11), potential(50)],
+    ["Thanksgiving", thanksgiving, potential(100)],
+    ["Black Friday", addDays(thanksgiving, 1), potential(50)],
+    ["Cyber Monday", addDays(thanksgiving, 4), potential(50)],
+    ["Christmas Eve", new Date(year, 11, 24), potential(50)],
+    ["Christmas Day", new Date(year, 11, 25), year === actualCurrentYear ? confirmed(250) : potential(150)],
+    ["New Year's Eve", new Date(year, 11, 31), potential(50)]
   ];
 }
 
@@ -287,9 +290,11 @@ function renderHolidayCalendar(year) {
   if (!grid) return;
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   grid.replaceChildren();
-  usHolidayCalendar(year).forEach(([name, date, reward, kind]) => {
-    const card = document.createElement("article");
-    card.className = "holiday-card";
+  usHolidayCalendar(year).forEach(([name, date, rewardData]) => {
+    const [reward, kind] = rewardData;
+    const row = document.createElement("article");
+    row.className = "holiday-row";
+    row.tabIndex = 0;
     const heading = document.createElement("h3");
     heading.textContent = name;
     const time = document.createElement("time");
@@ -297,25 +302,80 @@ function renderHolidayCalendar(year) {
     time.textContent = `${monthNames[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
     const detail = document.createElement("p");
     detail.textContent = reward;
-    if (kind === "credit") detail.className = "reward-confirmed";
-    card.append(heading, time, detail);
-    grid.append(card);
+    detail.className = kind === "credit" ? "reward-confirmed" : "reward-potential";
+    row.append(heading, time, detail);
+    grid.append(row);
   });
 }
 
 const holidayYear = document.querySelector("#holiday-year");
 if (holidayYear) {
-  const nowYear = new Date().getFullYear();
-  for (let year = nowYear - 1; year <= nowYear + 2; year++) {
-    const option = document.createElement("option");
-    option.value = String(year);
-    option.textContent = String(year);
-    option.selected = year === nowYear;
-    holidayYear.append(option);
+  const currentYear = new Date().getFullYear();
+  let selectedYear = currentYear;
+  let minYear = currentYear - 20;
+  let maxYear = currentYear + 20;
+  const itemHeight = 44;
+
+  function renderYearItems() {
+    holidayYear.replaceChildren();
+    for (let year = minYear; year <= maxYear; year++) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "year-option";
+      item.dataset.year = String(year);
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", year === selectedYear ? "true" : "false");
+      item.textContent = String(year);
+      item.addEventListener("click", () => selectYear(year, true));
+      holidayYear.append(item);
+    }
   }
-  holidayYear.addEventListener("change", () => renderHolidayCalendar(Number(holidayYear.value)));
-  renderHolidayCalendar(nowYear);
+
+  function selectYear(year, scrollToItem) {
+    selectedYear = year;
+    holidayYear.querySelectorAll(".year-option").forEach(item => {
+      item.classList.toggle("selected", Number(item.dataset.year) === year);
+      item.setAttribute("aria-selected", Number(item.dataset.year) === year ? "true" : "false");
+    });
+    renderHolidayCalendar(year);
+    if (scrollToItem) {
+      const item = [...holidayYear.querySelectorAll(".year-option")]
+        .find(option => Number(option.dataset.year) === year);
+      item?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+
+  let scrollTimer;
+  function handleYearScroll() {
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => {
+      const offset = Math.round((holidayYear.scrollTop + 22) / itemHeight);
+      const year = minYear + Math.max(0, Math.min(maxYear - minYear, offset));
+      selectYear(year, false);
+
+      if (holidayYear.scrollTop < itemHeight * 5) {
+        const oldTop = holidayYear.scrollTop;
+        minYear -= 20;
+        renderYearItems();
+        holidayYear.scrollTop = oldTop + itemHeight * 20;
+      } else if (holidayYear.scrollHeight - holidayYear.scrollTop - holidayYear.clientHeight < itemHeight * 5) {
+        maxYear += 20;
+        renderYearItems();
+      }
+    }, 110);
+  }
+
+  renderYearItems();
+  renderHolidayCalendar(currentYear);
   renderPromotions();
+  requestAnimationFrame(() => selectYear(currentYear, true));
+  holidayYear.addEventListener("scroll", handleYearScroll, { passive: true });
+  holidayYear.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      selectYear(selectedYear + (event.key === "ArrowDown" ? 1 : -1), true);
+    }
+  });
 }
 
 document.querySelectorAll(".faq-page .faq-list details").forEach(detail => {

@@ -325,9 +325,10 @@
           <p>The calendar below uses the United States calendar year and Eastern Time (America/New_York) for public promotional date calculations. A listed holiday does not guarantee a reward.</p>
           <div class="holiday-controls">
             <label for="holiday-year">Calendar year</label>
-            <select id="holiday-year"></select>
+            <div id="holiday-year" class="year-picker" role="listbox" aria-label="Calendar year" tabindex="0"></div>
           </div>
-          <div class="holiday-grid" id="holiday-grid"></div>
+          <div class="holiday-list" id="holiday-grid"></div>
+          <p class="holiday-disclaimer">Holiday rewards are subject to availability, eligibility, and change. Promotional redemption codes are distributed separately.</p>
         </section>
 
         <section class="promo-section">
