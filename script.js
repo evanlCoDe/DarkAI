@@ -396,6 +396,7 @@ document.querySelectorAll(".faq-page .faq-list details").forEach(detail => {
 });
 
 const narration = document.querySelector("#article-narration");
+narration.preservesPitch = true;
 const inlineNarration = document.querySelector("#article-audio");
 const narrationMini = document.querySelector("[data-narration-mini]");
 const narrationError = document.querySelector("[data-narration-error]");
