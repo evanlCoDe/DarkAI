@@ -4,22 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
+    <link rel="icon" href="./assets/dark-ai-icon.png">
     <title>Introducing Dark AI</title>
     <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
-      <a class="wordmark" href="#" aria-label="DarkAI home">
+      <a class="wordmark" href="#home" aria-label="DarkAI home">
         <img src="./assets/dark-ai-icon.png" alt="" class="brand-icon">
       </a>
+      <nav class="primary" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#technology">Technology</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#credits">Credits</a>
+      </nav>
       <div class="header-actions">
         <button class="try-button" type="button" data-download>Download <span aria-hidden="true">↗</span></button>
       </div>
     </header>
 
-    <main id="main">
-      <article>
+    <main id="main" tabindex="-1">
+      <article id="home">
         <section class="hero" aria-labelledby="page-title">
           <div class="hero-heading">
             <h1 id="page-title">Introducing Dark AI</h1>
@@ -114,6 +121,146 @@
           <div class="article-tags"><a href="#main">DarkAI</a><a href="#main">2027</a></div>
           <section class="author-row"><h2>Author</h2><div class="author-avatar">E</div><span>Evan Lin</span></section>
         </div>
+      </article>
+      <article class="page" id="technology" hidden>
+        <header><h1>Intelligence. Entirely on-device.</h1><p>Powered by Qwen3-VL 4B.</p></header>
+        <h2>Model specifications</h2>
+        <dl>
+          <dt>Model</dt><dd>Qwen3-VL 4B</dd>
+          <dt>Model type</dt><dd>Multimodal vision-language model</dd>
+          <dt>Parameters</dt><dd>Approximately 4 billion</dd>
+          <dt>Quantization</dt><dd>4-bit</dd>
+          <dt>Inference framework</dt><dd>Apple MLX</dd>
+          <dt>Processing</dt><dd>Local, on-device inference</dd>
+          <dt>External AI servers</dt><dd>Not required</dd>
+          <dt>External AI API keys</dt><dd>Not required</dd>
+          <dt>Hardware optimization</dt><dd>Apple Silicon</dd>
+        </dl>
+        <h2>From words to actions</h2>
+        <p>Say “Show me the sidebar” or type the same request. On-device speech recognition turns your voice into text. Dark AI looks for the goal in your wording and uses the active app to narrow down what “sidebar” means. You can use everyday language without memorizing command names.</p>
+        <p>For familiar requests, a local command parser can take a shortcut. When a task needs more context, Qwen3-VL can consider text and images together. It can match a label or icon in a window to the request, alongside information macOS provides about available buttons and menus.</p>
+        <h3>How an instruction moves through Dark AI</h3>
+        <p>Follow a request that needs the local model. Simple commands can skip model inference and screen analysis.</p>
+        <ol class="flow">
+          <li>You speak or type an instruction.</li>
+          <li>Dark AI prepares the text for processing.</li>
+          <li>The local model interprets your intent.</li>
+          <li>The agent checks the active app and screen as needed.</li>
+          <li>It selects a supported action and checks whether approval is needed.</li>
+          <li>Native macOS controls carry out the approved action.</li>
+          <li>Dark AI checks the result where verification is supported.</li>
+        </ol>
+        <p>The model can suggest a control to use. A separate execution layer handles the click, keystroke or app command using macOS automation and Accessibility permissions. For a multi-step task, the agent can observe the changed window before choosing its next step.</p>
+        <h2>Running four billion parameters on a Mac</h2>
+        <p>Model weights are numbers that shape how the model responds. With 4-bit quantization, groups of weights use a compact set of values. Each weight takes about a quarter of the storage of a 16-bit value, before overhead. Moving fewer bytes from memory helps reduce the work of running the model.</p>
+        <p>Apple’s MLX framework runs those calculations locally. On Apple Silicon, the CPU and GPU share unified memory, so they can work with the same data without copying the entire model between separate memory pools.</p>
+        <h2>Performance</h2>
+        <p>In development tests on January 2, 2027, warm text inference took 265–285 ms. In a separate visual test, image inference took 1.11 seconds. The full command took 1.44 seconds including verification, and the app’s peak memory footprint was 3.81 GB.</p>
+        <p>Inference measures the model’s part of a task. Loading the model, waiting for apps and checking results take additional time. Results vary by Mac, workload and screen content.</p>
+        <h2>Privacy by design</h2>
+        <p>Instructions and screen context can be interpreted on your Mac without sending them to an external AI server or supplying an AI API key. Supported local actions, like opening Calculator, can work offline. Websites, online searches and other connected services still need a network connection.</p>
+      </article>
+
+      <article class="page pricing" id="pricing" hidden>
+        <header><h1>Choose how you use Dark AI.</h1>
+          <p>Standard is free. Paid plans are in preview and checkout is unavailable.</p>
+        </header>
+        <div class="billing" role="group" aria-label="Billing period">
+          <button aria-pressed="true">Monthly</button>
+          <button aria-pressed="false">Annually · Save 20%</button>
+        </div>
+        <div class="plans">
+          <section>
+            <h2>Standard</h2>
+            <div><strong>Free</strong></div>
+            <small>No subscription required</small>
+            <ul>
+              <li>100 credits daily</li>
+              <li>800 refill cap</li>
+              <li>100 MB memory pool</li>
+              <li>Core computer control</li><li>Personal memory</li><li>Local voice control</li>
+            </ul>
+            <button class="try-button" data-download>Download ↗</button>
+          </section>
+          <section>
+            <h2>Plus</h2>
+            <div><strong data-price="15">$15</strong> / month</div>
+            <small>Billed monthly</small>
+            <ul>
+              <li>1,000 credits daily</li>
+              <li>5,000 refill cap</li>
+              <li>500 MB memory pool</li>
+              <li>Everything in Standard</li><li>10× Standard daily credits</li>
+            </ul>
+            <button class="try-button" disabled>Coming soon</button>
+          </section>
+          <section>
+            <h2>Pro</h2>
+            <div><strong data-price="20">$20</strong> / month</div>
+            <small>Billed monthly</small>
+            <ul>
+              <li>2,000 credits daily</li>
+              <li>10,000 refill cap</li>
+              <li>1 GB memory pool</li>
+              <li>Everything in Plus</li><li>20× Standard daily credits</li>
+            </ul>
+            <button class="try-button" disabled>Coming soon</button>
+          </section>
+          <section>
+            <h2>Max</h2>
+            <div><strong data-price="35">$35</strong> / month</div>
+            <small>Billed monthly</small>
+            <ul>
+              <li>5,000 credits daily</li>
+              <li>25,000 refill cap</li>
+              <li>2 GB memory pool</li>
+              <li>Everything in Pro</li><li>50× Standard daily credits</li>
+            </ul>
+            <button class="try-button" disabled>Coming soon</button>
+          </section>
+        </div>
+        <p>Prices in USD. Annual billing saves 20% on twelve monthly payments. Daily credits top up your regular balance up to the plan cap. <a href="#credits">Explore credits →</a></p>
+      </article>
+
+      <article class="page" id="credits" hidden>
+        <header><h1>Understanding Dark AI credits.</h1>
+          <p>Credits measure the work Dark AI completes on your Mac.</p>
+        </header>
+        <h2>How daily refills work</h2>
+        <p>Standard adds up to 100 credits at 5:00 PM in your Mac’s local time zone. Unused credits carry over. The refill stops at 800 regular credits and leaves bonus credits untouched. If the app is closed, it catches up on missed refills when it runs again.</p>
+        <div class="sim">
+          <h3>Try a Standard refill</h3>
+          <p>Demo only · No account data or bonus credits</p>
+          <label for="balance">Current balance <output for="balance" id="current">400</output></label>
+          <input type="range" min="0" max="800" value="400" id="balance">
+          <div>Next refill <output id="added">+100</output></div>
+          <div>Balance after refill <output id="after">500</output></div>
+          <progress aria-label="Balance after refill" max="800" value="500"></progress>
+          <div>Standard refill cap <span>800</span></div>
+        </div>
+        <div class="examples" aria-label="Try a starting balance">
+          <button data-start="400">400 → 500</button>
+          <button data-start="750">750 → 800</button>
+          <button data-start="800">800 → 800</button>
+        </div>
+        <h2>What a task costs</h2>
+        <p>Dark AI estimates the work and reserves credits before it starts. A successful task costs at least one credit. The app adds the costs below, then rounds the total to the nearest whole credit. For example, opening an app costs 0.6 for setup plus 0.5 for launch, which rounds to one credit.</p>
+        <dl>
+          <dt>Initial planning and screen interpretation</dt><dd>0.5 + 0.1</dd>
+          <dt>Additional agent planning</dt><dd>0.5 per step</dd>
+          <dt>Key press, scroll or menu action</dt><dd>0.1</dd>
+          <dt>Switch apps, close a window or adjust volume</dt><dd>0.2</dd>
+          <dt>Navigate or calculate</dt><dd>0.3</dd>
+          <dt>Open an app, create a note or open a web address</dt><dd>0.5</dd>
+          <dt>Web search with a query</dt><dd>1</dd>
+          <dt>Type text</dt><dd>0.2 + character count ÷ 300</dd>
+        </dl>
+        <p>Unused reservations are released. Failed or cancelled tasks cost zero. Regular credits are spent first, then bonuses. If you run out or have too few credits to start, wait for a refill or redeem a reward. A task that needs more credits than reserved can pause if the extra credits aren’t available.</p>
+        <h2>Adding credits</h2>
+        <p>Eligible new installations receive a one-time welcome allowance of 500 credits. For a bonus, open Settings → Redeem Codes in Dark AI. Codes can include letters, numbers and symbols. Capitalization doesn’t matter. Each eligible code can be redeemed once per account.</p>
+        <p>Rewards go straight into your bonus balance, so your total can exceed 800. The daily refill still applies only to regular credits.</p>
+        <h2>Why use credits?</h2>
+        <p>Credits give each plan a daily usage allowance. A short command uses less of it than a long sequence of actions. AI inference runs locally, so the credit amount measures task work and doesn’t represent an external AI bill. <a href="#pricing">Compare plan limits →</a></p>
       </article>
     </main>
     <dialog class="download-modal" aria-labelledby="download-modal-title" aria-describedby="download-modal-description">

@@ -58,3 +58,60 @@ downloadModal.addEventListener("close", () => {
   downloadTrigger?.focus();
 });
 
+
+const pages = [...document.querySelectorAll("main > article")];
+const navigation = document.querySelectorAll(".primary a");
+function showRoute() {
+  const route = location.hash.slice(1);
+
+  const selected = pages.find(page => page.id === route) || pages[0];
+  for (const page of pages) page.hidden = page !== selected;
+  for (const link of navigation) {
+    if (link.hash === "#" + selected.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  document.title = selected.querySelector("h1").textContent;
+  if (route === selected.id || !route) {
+    window.scrollTo({top: 0, behavior: "instant"});
+    document.querySelector("main").focus({preventScroll: true});
+  } else {
+    document.getElementById(route)?.scrollIntoView();
+  }
+  updatePageChrome();
+}
+document.querySelector(".skip-link").addEventListener("click", event => {
+  event.preventDefault();
+  document.querySelector("main").focus();
+});
+window.addEventListener("hashchange", showRoute);
+showRoute();
+
+const periods = document.querySelectorAll(".billing button");
+periods.forEach((button, index) => button.addEventListener("click", () => {
+  const annual = index === 1;
+  periods.forEach(option => option.setAttribute("aria-pressed", option === button));
+  document.querySelectorAll("[data-price]").forEach(price => {
+    const monthly = Number(price.dataset.price) * (annual ? 0.8 : 1);
+    price.textContent = "$" + monthly;
+    price.closest("section").querySelector("small").textContent =
+      annual ? "$" + monthly * 12 + " billed annually" : "Billed monthly";
+  });
+}));
+
+const balance = document.querySelector("#balance");
+function previewRefill() {
+  const current = balance.valueAsNumber;
+  const after = Math.min(Number(balance.max), current + 100);
+  document.querySelector("#current").value = current;
+  document.querySelector("#added").value = "+" + (after - current);
+  document.querySelector("#after").value = after;
+  document.querySelector(".sim progress").value = after;
+}
+balance.addEventListener("input", previewRefill);
+document.querySelectorAll("[data-start]").forEach(button => {
+  button.addEventListener("click", () => {
+    balance.value = button.dataset.start;
+    previewRefill();
+  });
+});
+previewRefill();
