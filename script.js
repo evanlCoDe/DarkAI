@@ -139,7 +139,84 @@ const checkoutPeriodLabel = document.querySelector("[data-checkout-period]");
 const checkoutTotalLabel = document.querySelector("[data-checkout-total]");
 const checkoutTotalDetail = document.querySelector("[data-checkout-total-detail]");
 const checkoutBenefits = document.querySelector("[data-checkout-benefits]");
+const checkoutPaymentStatus = document.querySelector("#checkout-payment-status");
+const checkoutFields = document.querySelector(".checkout-fields");
+const cardNumberInput = document.querySelector("[data-card-number]");
+const cardBrand = document.querySelector("[data-card-brand]");
+const cardBrandLabel = document.querySelector("[data-card-brand-label]");
+const expiryInput = document.querySelector("[data-card-expiry]");
+const cvcInput = document.querySelector("[data-card-cvc]");
 let selectedCheckoutPlan = null;
+
+const cardNetworks = [
+  { id: "amex", label: "AMEX", maxDigits: 15, groups: [4, 6, 5], pattern: /^3[47]/ },
+  { id: "visa", label: "VISA", maxDigits: 19, pattern: /^4/ },
+  { id: "mastercard", label: "Mastercard", maxDigits: 16, pattern: /^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d{2}|27[01]\d|2720)/ },
+  { id: "discover", label: "Discover", maxDigits: 19, pattern: /^(6011|65|64[4-9]|622(12[6-9]|1[3-9]\d|[2-8]\d\d|9[01]\d|92[0-5]))/ },
+  { id: "jcb", label: "JCB", maxDigits: 19, pattern: /^35(2[89]|[3-8]\d)/ },
+  { id: "diners", label: "Diners Club", maxDigits: 14, groups: [4, 6, 4], pattern: /^3(0[0-5]|6|8|9)/ },
+  { id: "unionpay", label: "UnionPay", maxDigits: 19, pattern: /^62/ }
+];
+
+function formatCardNumber(value) {
+  const rawDigits = value.replace(/\D/g, "");
+  const network = cardNetworks.find(card => card.pattern.test(rawDigits));
+  const digits = rawDigits.slice(0, network?.maxDigits ?? 19);
+  const groups = network?.groups ?? [4, 4, 4, 4, 4];
+  const chunks = [];
+  let offset = 0;
+
+  for (const size of groups) {
+    if (offset >= digits.length) break;
+    chunks.push(digits.slice(offset, offset + size));
+    offset += size;
+  }
+  if (offset < digits.length) chunks.push(digits.slice(offset));
+
+  return {
+    value: chunks.join(" "),
+    network,
+    digitCount: digits.length
+  };
+}
+
+function updateCardNumber() {
+  const input = cardNumberInput;
+  const digitsBeforeCaret = input.value.slice(0, input.selectionStart ?? input.value.length).replace(/\D/g, "").length;
+  const formatted = formatCardNumber(input.value);
+  input.value = formatted.value;
+  cardBrand.dataset.network = formatted.network?.id ?? "unknown";
+  cardBrand.setAttribute("aria-label", formatted.network ? `${formatted.network.label} card` : "Card network unknown");
+  cardBrandLabel.textContent = formatted.network && !["visa", "mastercard", "discover", "amex"].includes(formatted.network.id)
+    ? formatted.network.label
+    : "";
+
+  let caretPosition = 0;
+  let digitsAtCaret = 0;
+  while (caretPosition < input.value.length && digitsAtCaret < digitsBeforeCaret) {
+    if (/\d/.test(input.value[caretPosition])) digitsAtCaret++;
+    caretPosition++;
+  }
+  input.setSelectionRange(caretPosition, caretPosition);
+}
+
+function clearCheckoutFields() {
+  checkoutFields.querySelectorAll("input").forEach(input => { input.value = ""; });
+  cardBrand.dataset.network = "unknown";
+  cardBrand.setAttribute("aria-label", "Card network unknown");
+  cardBrandLabel.textContent = "";
+  checkoutPaymentStatus.textContent = "";
+  checkoutPaymentStatus.hidden = true;
+}
+
+cardNumberInput.addEventListener("input", updateCardNumber);
+expiryInput.addEventListener("input", () => {
+  const digits = expiryInput.value.replace(/\D/g, "").slice(0, 4);
+  expiryInput.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+});
+cvcInput.addEventListener("input", () => {
+  cvcInput.value = cvcInput.value.replace(/\D/g, "").slice(0, 4);
+});
 
 function updateCheckoutSummary() {
   if (!selectedCheckoutPlan) return;
@@ -169,9 +246,15 @@ document.querySelectorAll("[data-checkout-plan]").forEach(button => {
   button.addEventListener("click", () => {
     checkoutTrigger = button;
     selectedCheckoutPlan = button.closest(".plans section");
+    clearCheckoutFields();
     updateCheckoutSummary();
     if (!checkoutDialog.open) checkoutDialog.showModal();
   });
+});
+
+document.querySelector(".checkout-subscribe").addEventListener("click", () => {
+  checkoutPaymentStatus.textContent = "Payment processing is temporarily unavailable. Please try again later.";
+  checkoutPaymentStatus.hidden = false;
 });
 
 document.querySelector("[data-checkout-close]").addEventListener("click", closeCheckout);
@@ -194,6 +277,7 @@ checkoutDialog.addEventListener("animationend", event => {
 });
 checkoutDialog.addEventListener("close", () => {
   checkoutDialog.removeAttribute("data-closing");
+  clearCheckoutFields();
   checkoutTrigger?.focus();
 });
 

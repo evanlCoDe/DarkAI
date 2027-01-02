@@ -130,17 +130,43 @@ button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset:
 .checkout-summary .checkout-total strong { font-size: 26px; letter-spacing: -.04em; }
 .checkout-summary > small { grid-column: 1 / -1; margin-top: -12px; color: #888; font-size: 11px; text-align: right; }
 .checkout-benefits { margin: 0 0 20px; }
-.checkout-benefits h3, .checkout-production h3 { margin: 0 0 10px; font-size: 15px; font-weight: 500; }
+.checkout-benefits h3, .checkout-payment h3 { margin: 0 0 10px; font-size: 15px; font-weight: 500; }
 .checkout-benefits ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
 .checkout-benefits li { position: relative; padding-left: 15px; color: #c3c3c3; font-size: 12px; line-height: 1.5; }
 .checkout-benefits li::before { content: ""; position: absolute; top: .55em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #aaa; }
-.checkout-production { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; border: 1px solid #292929; border-radius: 16px; }
-.checkout-production .checkout-eyebrow { margin-bottom: 5px; }
-.checkout-production h3 { margin-bottom: 6px; }
-.checkout-production p:not(.checkout-eyebrow) { max-width: 350px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-.checkout-subscribe { flex: 0 0 auto; padding: 10px 18px; border: 0; border-radius: 999px; color: #999; background: #202020; font-size: 12px; cursor: not-allowed; }
+.checkout-payment { padding: 18px; border: 1px solid #292929; border-radius: 16px; }
+.checkout-payment .checkout-eyebrow { margin-bottom: 5px; }
+.checkout-payment h3 { margin-bottom: 6px; }
+.checkout-payment p:not(.checkout-eyebrow) { max-width: 350px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.checkout-payment #checkout-payment-status:not([hidden]) { margin-top: 10px; padding: 10px 12px; border: 1px solid #383838; border-radius: 10px; color: #d0d0d0; background: #080808; animation: checkout-payment-error .22s ease-out both; }
+.checkout-test-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.checkout-fields { display: grid; gap: 13px; margin-top: 17px; }
+.checkout-field { display: grid; gap: 6px; min-width: 0; color: #c8c8c8; font-size: 11px; }
+.checkout-field input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #333; border-radius: 11px; color: #f5f5f5; background: #080808; font: inherit; font-size: 13px; outline: none; }
+.checkout-field input::placeholder { color: #777; opacity: 1; }
+.checkout-field input:focus { border-color: #888; box-shadow: 0 0 0 2px #ffffff12; }
+.checkout-card-input { position: relative; }
+.checkout-card-input input { padding-right: 68px; }
+.card-network { position: absolute; top: 50%; right: 11px; width: 42px; height: 24px; display: flex; align-items: center; justify-content: center; transform: translateY(-50%); color: #aaa; }
+.card-network-icon { display: none; width: 40px; height: 22px; overflow: visible; }
+.card-network[data-network="unknown"] .card-network-icon--neutral { display: block; width: 25px; height: 19px; }
+.card-network[data-network="visa"] .card-network-icon--visa,
+.card-network[data-network="mastercard"] .card-network-icon--mastercard,
+.card-network[data-network="discover"] .card-network-icon--discover,
+.card-network[data-network="amex"] .card-network-icon--amex { display: block; }
+.card-network[data-network="mastercard"] .card-network-icon--mastercard { width: 34px; height: 22px; }
+.card-network[data-network="amex"] .card-network-icon--amex { width: 23px; height: 23px; }
+.card-network-label { display: none; color: #ddd; font-size: 9px; font-weight: 600; white-space: nowrap; }
+.card-network[data-network="jcb"] .card-network-label,
+.card-network[data-network="diners"] .card-network-label,
+.card-network[data-network="unionpay"] .card-network-label { display: block; }
+.checkout-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.checkout-subscribe { width: 100%; min-height: 42px; margin-top: 3px; padding: 10px 18px; border: 0; border-radius: 999px; color: #090909; background: #f5f5f5; font-size: 13px; font-weight: 500; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.checkout-subscribe:hover { background: #fff; transform: translateY(-1px); }
+.checkout-subscribe:active { transform: scale(.99); }
 @keyframes checkout-modal-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes checkout-modal-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
+@keyframes checkout-payment-error { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 main { position: relative; }
 article { margin-top: 40px; }
@@ -415,13 +441,13 @@ html { scroll-padding-top: 120px; }
 }
 .wordmark { justify-self: start; }
 .header-actions { justify-self: end; }
-.primary { display: flex; gap: clamp(8px, 1vw, 14px); font-size: 13px; white-space: nowrap; }
+.primary { display: flex; gap: clamp(14px, 1.5vw, 22px); font-size: 13px; white-space: nowrap; }
 .primary a { padding: 12px 0; color: var(--muted); transition: color .2s; }
 .primary a:hover, .primary [aria-current] { color: white; }
 .primary [aria-current] { box-shadow: inset 0 -1px white; }
 @media (max-width: 1120px) {
   .site-header { height: auto; padding: 12px 24px; grid-template-columns: auto auto; }
-  .primary { grid-row: 2; grid-column: 1 / -1; justify-content: center; flex-wrap: wrap; column-gap: clamp(12px, 2vw, 22px); row-gap: 0; }
+  .primary { grid-row: 2; grid-column: 1 / -1; justify-content: center; flex-wrap: wrap; column-gap: clamp(16px, 2vw, 24px); row-gap: 0; }
   .primary a { padding: 10px 0; }
 }
 .table-of-contents { top: 138px; }
@@ -842,7 +868,7 @@ article:not([hidden]) { animation: enter .32s ease-out; }
 @media (max-width: 740px) {
   .site-header { height: auto; padding: 0 16px; grid-template-columns: auto auto; }
   .brand-icon { width: 58px; height: 58px; }
-  .primary { grid-row: 2; grid-column: 1 / -1; justify-content: center; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; font-size: 13px; }
+  .primary { grid-row: 2; grid-column: 1 / -1; justify-content: center; flex-wrap: wrap; column-gap: clamp(16px, 3vw, 22px); row-gap: 2px; font-size: 13px; }
   .primary a { font-size: 12px; white-space: nowrap; padding: 10px 0; }
   .page { margin-top: 44px; }
   .page header { margin-bottom: 36px; }
@@ -894,8 +920,7 @@ article:not([hidden]) { animation: enter .32s ease-out; }
   .checkout-modal__heading h2 { font-size: 22px; }
   .checkout-summary { gap: 12px; margin: 20px 0 18px; padding: 14px; }
   .checkout-benefits ul { grid-template-columns: 1fr; gap: 7px; }
-  .checkout-production { align-items: flex-start; flex-direction: column; padding: 15px; }
-  .checkout-subscribe { align-self: flex-start; }
+  .checkout-payment { padding: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .checkout-modal[open], .checkout-modal[open]::backdrop, .checkout-modal[open][data-closing],
